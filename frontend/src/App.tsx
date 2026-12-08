@@ -53,7 +53,7 @@ export default function App() {
   const [active, setActive] = useState('Overview')
   const [checked, setChecked] = useState<boolean[]>([])
   const [mobileNav, setMobileNav] = useState(false)
-  const [isLoggedIn, setIsLoggedIn] = useState(false)
+  const [isLoggedIn, setIsLoggedIn] = useState(true)
   const [showLogin, setShowLogin] = useState(false)
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
@@ -250,7 +250,7 @@ export default function App() {
             </nav>
             <div className="sidebar-bottom">
               <div className="help-card"><div className="help-icon"><CircleHelp size={17} /></div><strong>Need a hand?</strong><p>Learn how to turn a client message into a clear brief.</p><button onClick={() => setMessage(example)}>Try an example <ArrowRight size={14} /></button></div>
-              <button className={`nav-item ${active === 'Settings' ? 'selected' : ''}`} onClick={() => { setActive('Settings'); setMobileNav(false) }}><Settings size={18} /> Settings</button><button className="nav-item" onClick={() => { setIsLoggedIn(false); setPassword(""); setShowLogin(false) }}><LogOut size={18} /> Sign out</button>
+              <button className="nav-item" type="button" disabled><LogOut size={18} /> Public demo</button>
               <div className="profile"><div className="avatar">TR</div><div><strong>Team workspace</strong><small>Free plan</small></div><ChevronDown size={16} /></div>
             </div>
           </aside>
