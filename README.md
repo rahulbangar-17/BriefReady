@@ -356,5 +356,6 @@ This project was developed collaboratively by the following team members:
 
 
 #login credentials
-   login username-example@smtg.com
-   pass-1234
+
+   **login username-example@smtg.com**
+   **pass-1234**
