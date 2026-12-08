@@ -348,8 +348,8 @@ Its modular architecture also provides opportunities for future improvements, in
 This project was developed collaboratively by the following team members:
 
 1. **S.Rahul Bangar** – team lead
-2. **S.g** – [Role]
-3. **[Member 3 Name]** – [Role]
-4. **[Member 4 Name]** – [Role]
-5. **[Member 5 Name]** – [Role]
-6. **[Member 6 Name]** – [Role]
+2. **S.Guru Poojitha** 
+3. **Mahakala Spurthi** 
+4. **[Member 4 Name]** 
+5. **[Member 5 Name]** 
+6. **[Member 6 Name]** 
