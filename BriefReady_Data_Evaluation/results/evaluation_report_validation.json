@@ -1,0 +1,2172 @@
+{
+  "metadata": {
+    "generated_at_utc": "2026-12-08T17:21:47.675185+00:00",
+    "dataset_path": "C:\\Users\\asram\\OneDrive\\Desktop\\BriefReady_Data_Evaluation\\dataset\\BriefReady_100_Evaluation_Cases.xlsx",
+    "predictions_path": "sample_data\\sample_predictions.json",
+    "split": "validation",
+    "similarity_threshold": 0.5,
+    "question_threshold": 0.4,
+    "strict_exact": false,
+    "allow_missing_cases": false
+  },
+  "summary": {
+    "overall": {
+      "num_cases": 15,
+      "per_class": {
+        "confirmed": {
+          "tp": 47,
+          "fp": 3,
+          "fn": 1,
+          "precision": 0.94,
+          "recall": 0.9792,
+          "f1": 0.9592,
+          "support": 48
+        },
+        "unclear": {
+          "tp": 1,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 1
+        },
+        "missing": {
+          "tp": 87,
+          "fp": 0,
+          "fn": 2,
+          "precision": 1.0,
+          "recall": 0.9775,
+          "f1": 0.9886,
+          "support": 89
+        }
+      },
+      "macro_f1": 0.9826,
+      "quote_grounding": {
+        "quote_grounding_validity": 0.96,
+        "valid_quotes": 48,
+        "ungrounded_quotes": 2,
+        "total_predicted_confirmed": 50
+      },
+      "false_confirmations": {
+        "false_confirmation_rate": 0.06,
+        "total_false_confirmations": 3,
+        "ungrounded_only_count": 1,
+        "unsupported_claim_count": 1,
+        "ungrounded_and_unsupported_count": 1,
+        "total_predicted_confirmed": 50
+      },
+      "missing_information_detection": {
+        "tp": 87,
+        "fp": 0,
+        "fn": 2,
+        "precision": 1.0,
+        "recall": 0.9775,
+        "f1": 0.9886,
+        "support": 89
+      },
+      "question_evaluation": {
+        "question_relevance_rate": 0.9667,
+        "expected_question_recall": 0.9667,
+        "question_f1": 0.9667,
+        "relevant_questions": 29,
+        "total_predicted_questions": 30,
+        "matched_expected_questions": 29,
+        "total_expected_questions": 30,
+        "gaps_addressed": 42,
+        "total_gaps": 90,
+        "gap_coverage_rate": 0.4667
+      },
+      "case_exact_match": {
+        "case_exact_match_rate": 0.8,
+        "exact_match_count": 12,
+        "num_cases": 15
+      }
+    },
+    "by_category": {
+      "branding_design": {
+        "num_cases": 2,
+        "per_class": {
+          "confirmed": {
+            "tp": 5,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 5
+          },
+          "unclear": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 0
+          },
+          "missing": {
+            "tp": 12,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 12
+          }
+        },
+        "macro_f1": 0.6667,
+        "quote_grounding": {
+          "quote_grounding_validity": 1.0,
+          "valid_quotes": 5,
+          "ungrounded_quotes": 0,
+          "total_predicted_confirmed": 5
+        },
+        "false_confirmations": {
+          "false_confirmation_rate": 0.0,
+          "total_false_confirmations": 0,
+          "ungrounded_only_count": 0,
+          "unsupported_claim_count": 0,
+          "ungrounded_and_unsupported_count": 0,
+          "total_predicted_confirmed": 5
+        },
+        "missing_information_detection": {
+          "tp": 12,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 12
+        },
+        "question_evaluation": {
+          "question_relevance_rate": 1.0,
+          "expected_question_recall": 1.0,
+          "question_f1": 1.0,
+          "relevant_questions": 4,
+          "total_predicted_questions": 4,
+          "matched_expected_questions": 4,
+          "total_expected_questions": 4,
+          "gaps_addressed": 6,
+          "total_gaps": 12,
+          "gap_coverage_rate": 0.5
+        },
+        "case_exact_match": {
+          "case_exact_match_rate": 1.0,
+          "exact_match_count": 2,
+          "num_cases": 2
+        }
+      },
+      "content_writing": {
+        "num_cases": 1,
+        "per_class": {
+          "confirmed": {
+            "tp": 4,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 4
+          },
+          "unclear": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 0
+          },
+          "missing": {
+            "tp": 6,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 6
+          }
+        },
+        "macro_f1": 0.6667,
+        "quote_grounding": {
+          "quote_grounding_validity": 1.0,
+          "valid_quotes": 4,
+          "ungrounded_quotes": 0,
+          "total_predicted_confirmed": 4
+        },
+        "false_confirmations": {
+          "false_confirmation_rate": 0.0,
+          "total_false_confirmations": 0,
+          "ungrounded_only_count": 0,
+          "unsupported_claim_count": 0,
+          "ungrounded_and_unsupported_count": 0,
+          "total_predicted_confirmed": 4
+        },
+        "missing_information_detection": {
+          "tp": 6,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 6
+        },
+        "question_evaluation": {
+          "question_relevance_rate": 1.0,
+          "expected_question_recall": 1.0,
+          "question_f1": 1.0,
+          "relevant_questions": 2,
+          "total_predicted_questions": 2,
+          "matched_expected_questions": 2,
+          "total_expected_questions": 2,
+          "gaps_addressed": 3,
+          "total_gaps": 6,
+          "gap_coverage_rate": 0.5
+        },
+        "case_exact_match": {
+          "case_exact_match_rate": 1.0,
+          "exact_match_count": 1,
+          "num_cases": 1
+        }
+      },
+      "data_dashboard": {
+        "num_cases": 2,
+        "per_class": {
+          "confirmed": {
+            "tp": 8,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 8
+          },
+          "unclear": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 0
+          },
+          "missing": {
+            "tp": 12,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 12
+          }
+        },
+        "macro_f1": 0.6667,
+        "quote_grounding": {
+          "quote_grounding_validity": 1.0,
+          "valid_quotes": 8,
+          "ungrounded_quotes": 0,
+          "total_predicted_confirmed": 8
+        },
+        "false_confirmations": {
+          "false_confirmation_rate": 0.0,
+          "total_false_confirmations": 0,
+          "ungrounded_only_count": 0,
+          "unsupported_claim_count": 0,
+          "ungrounded_and_unsupported_count": 0,
+          "total_predicted_confirmed": 8
+        },
+        "missing_information_detection": {
+          "tp": 12,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 12
+        },
+        "question_evaluation": {
+          "question_relevance_rate": 0.75,
+          "expected_question_recall": 0.75,
+          "question_f1": 0.75,
+          "relevant_questions": 3,
+          "total_predicted_questions": 4,
+          "matched_expected_questions": 3,
+          "total_expected_questions": 4,
+          "gaps_addressed": 4,
+          "total_gaps": 12,
+          "gap_coverage_rate": 0.3333
+        },
+        "case_exact_match": {
+          "case_exact_match_rate": 1.0,
+          "exact_match_count": 2,
+          "num_cases": 2
+        }
+      },
+      "ecommerce": {
+        "num_cases": 2,
+        "per_class": {
+          "confirmed": {
+            "tp": 6,
+            "fp": 1,
+            "fn": 0,
+            "precision": 0.8571,
+            "recall": 1.0,
+            "f1": 0.9231,
+            "support": 6
+          },
+          "unclear": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 0
+          },
+          "missing": {
+            "tp": 11,
+            "fp": 0,
+            "fn": 1,
+            "precision": 1.0,
+            "recall": 0.9167,
+            "f1": 0.9565,
+            "support": 12
+          }
+        },
+        "macro_f1": 0.6265,
+        "quote_grounding": {
+          "quote_grounding_validity": 0.8571,
+          "valid_quotes": 6,
+          "ungrounded_quotes": 1,
+          "total_predicted_confirmed": 7
+        },
+        "false_confirmations": {
+          "false_confirmation_rate": 0.1429,
+          "total_false_confirmations": 1,
+          "ungrounded_only_count": 0,
+          "unsupported_claim_count": 0,
+          "ungrounded_and_unsupported_count": 1,
+          "total_predicted_confirmed": 7
+        },
+        "missing_information_detection": {
+          "tp": 11,
+          "fp": 0,
+          "fn": 1,
+          "precision": 1.0,
+          "recall": 0.9167,
+          "f1": 0.9565,
+          "support": 12
+        },
+        "question_evaluation": {
+          "question_relevance_rate": 1.0,
+          "expected_question_recall": 1.0,
+          "question_f1": 1.0,
+          "relevant_questions": 4,
+          "total_predicted_questions": 4,
+          "matched_expected_questions": 4,
+          "total_expected_questions": 4,
+          "gaps_addressed": 6,
+          "total_gaps": 12,
+          "gap_coverage_rate": 0.5
+        },
+        "case_exact_match": {
+          "case_exact_match_rate": 0.5,
+          "exact_match_count": 1,
+          "num_cases": 2
+        }
+      },
+      "events_translation_misc": {
+        "num_cases": 1,
+        "per_class": {
+          "confirmed": {
+            "tp": 3,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 3
+          },
+          "unclear": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 0
+          },
+          "missing": {
+            "tp": 6,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 6
+          }
+        },
+        "macro_f1": 0.6667,
+        "quote_grounding": {
+          "quote_grounding_validity": 1.0,
+          "valid_quotes": 3,
+          "ungrounded_quotes": 0,
+          "total_predicted_confirmed": 3
+        },
+        "false_confirmations": {
+          "false_confirmation_rate": 0.0,
+          "total_false_confirmations": 0,
+          "ungrounded_only_count": 0,
+          "unsupported_claim_count": 0,
+          "ungrounded_and_unsupported_count": 0,
+          "total_predicted_confirmed": 3
+        },
+        "missing_information_detection": {
+          "tp": 6,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 6
+        },
+        "question_evaluation": {
+          "question_relevance_rate": 1.0,
+          "expected_question_recall": 1.0,
+          "question_f1": 1.0,
+          "relevant_questions": 2,
+          "total_predicted_questions": 2,
+          "matched_expected_questions": 2,
+          "total_expected_questions": 2,
+          "gaps_addressed": 2,
+          "total_gaps": 6,
+          "gap_coverage_rate": 0.3333
+        },
+        "case_exact_match": {
+          "case_exact_match_rate": 1.0,
+          "exact_match_count": 1,
+          "num_cases": 1
+        }
+      },
+      "marketing_social": {
+        "num_cases": 2,
+        "per_class": {
+          "confirmed": {
+            "tp": 5,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 5
+          },
+          "unclear": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 0
+          },
+          "missing": {
+            "tp": 12,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 12
+          }
+        },
+        "macro_f1": 0.6667,
+        "quote_grounding": {
+          "quote_grounding_validity": 1.0,
+          "valid_quotes": 5,
+          "ungrounded_quotes": 0,
+          "total_predicted_confirmed": 5
+        },
+        "false_confirmations": {
+          "false_confirmation_rate": 0.0,
+          "total_false_confirmations": 0,
+          "ungrounded_only_count": 0,
+          "unsupported_claim_count": 0,
+          "ungrounded_and_unsupported_count": 0,
+          "total_predicted_confirmed": 5
+        },
+        "missing_information_detection": {
+          "tp": 12,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 12
+        },
+        "question_evaluation": {
+          "question_relevance_rate": 1.0,
+          "expected_question_recall": 1.0,
+          "question_f1": 1.0,
+          "relevant_questions": 4,
+          "total_predicted_questions": 4,
+          "matched_expected_questions": 4,
+          "total_expected_questions": 4,
+          "gaps_addressed": 7,
+          "total_gaps": 12,
+          "gap_coverage_rate": 0.5833
+        },
+        "case_exact_match": {
+          "case_exact_match_rate": 1.0,
+          "exact_match_count": 2,
+          "num_cases": 2
+        }
+      },
+      "mobile_app": {
+        "num_cases": 2,
+        "per_class": {
+          "confirmed": {
+            "tp": 6,
+            "fp": 1,
+            "fn": 0,
+            "precision": 0.8571,
+            "recall": 1.0,
+            "f1": 0.9231,
+            "support": 6
+          },
+          "unclear": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 0
+          },
+          "missing": {
+            "tp": 11,
+            "fp": 0,
+            "fn": 1,
+            "precision": 1.0,
+            "recall": 0.9167,
+            "f1": 0.9565,
+            "support": 12
+          }
+        },
+        "macro_f1": 0.6265,
+        "quote_grounding": {
+          "quote_grounding_validity": 1.0,
+          "valid_quotes": 7,
+          "ungrounded_quotes": 0,
+          "total_predicted_confirmed": 7
+        },
+        "false_confirmations": {
+          "false_confirmation_rate": 0.1429,
+          "total_false_confirmations": 1,
+          "ungrounded_only_count": 0,
+          "unsupported_claim_count": 1,
+          "ungrounded_and_unsupported_count": 0,
+          "total_predicted_confirmed": 7
+        },
+        "missing_information_detection": {
+          "tp": 11,
+          "fp": 0,
+          "fn": 1,
+          "precision": 1.0,
+          "recall": 0.9167,
+          "f1": 0.9565,
+          "support": 12
+        },
+        "question_evaluation": {
+          "question_relevance_rate": 1.0,
+          "expected_question_recall": 1.0,
+          "question_f1": 1.0,
+          "relevant_questions": 4,
+          "total_predicted_questions": 4,
+          "matched_expected_questions": 4,
+          "total_expected_questions": 4,
+          "gaps_addressed": 6,
+          "total_gaps": 12,
+          "gap_coverage_rate": 0.5
+        },
+        "case_exact_match": {
+          "case_exact_match_rate": 0.5,
+          "exact_match_count": 1,
+          "num_cases": 2
+        }
+      },
+      "video_audio": {
+        "num_cases": 1,
+        "per_class": {
+          "confirmed": {
+            "tp": 4,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 4
+          },
+          "unclear": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 0
+          },
+          "missing": {
+            "tp": 6,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 6
+          }
+        },
+        "macro_f1": 0.6667,
+        "quote_grounding": {
+          "quote_grounding_validity": 1.0,
+          "valid_quotes": 4,
+          "ungrounded_quotes": 0,
+          "total_predicted_confirmed": 4
+        },
+        "false_confirmations": {
+          "false_confirmation_rate": 0.0,
+          "total_false_confirmations": 0,
+          "ungrounded_only_count": 0,
+          "unsupported_claim_count": 0,
+          "ungrounded_and_unsupported_count": 0,
+          "total_predicted_confirmed": 4
+        },
+        "missing_information_detection": {
+          "tp": 6,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 6
+        },
+        "question_evaluation": {
+          "question_relevance_rate": 1.0,
+          "expected_question_recall": 1.0,
+          "question_f1": 1.0,
+          "relevant_questions": 2,
+          "total_predicted_questions": 2,
+          "matched_expected_questions": 2,
+          "total_expected_questions": 2,
+          "gaps_addressed": 2,
+          "total_gaps": 6,
+          "gap_coverage_rate": 0.3333
+        },
+        "case_exact_match": {
+          "case_exact_match_rate": 1.0,
+          "exact_match_count": 1,
+          "num_cases": 1
+        }
+      },
+      "web_design": {
+        "num_cases": 2,
+        "per_class": {
+          "confirmed": {
+            "tp": 6,
+            "fp": 1,
+            "fn": 1,
+            "precision": 0.8571,
+            "recall": 0.8571,
+            "f1": 0.8571,
+            "support": 7
+          },
+          "unclear": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 1
+          },
+          "missing": {
+            "tp": 11,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 11
+          }
+        },
+        "macro_f1": 0.9524,
+        "quote_grounding": {
+          "quote_grounding_validity": 0.8571,
+          "valid_quotes": 6,
+          "ungrounded_quotes": 1,
+          "total_predicted_confirmed": 7
+        },
+        "false_confirmations": {
+          "false_confirmation_rate": 0.1429,
+          "total_false_confirmations": 1,
+          "ungrounded_only_count": 1,
+          "unsupported_claim_count": 0,
+          "ungrounded_and_unsupported_count": 0,
+          "total_predicted_confirmed": 7
+        },
+        "missing_information_detection": {
+          "tp": 11,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 11
+        },
+        "question_evaluation": {
+          "question_relevance_rate": 1.0,
+          "expected_question_recall": 1.0,
+          "question_f1": 1.0,
+          "relevant_questions": 4,
+          "total_predicted_questions": 4,
+          "matched_expected_questions": 4,
+          "total_expected_questions": 4,
+          "gaps_addressed": 6,
+          "total_gaps": 12,
+          "gap_coverage_rate": 0.5
+        },
+        "case_exact_match": {
+          "case_exact_match_rate": 0.5,
+          "exact_match_count": 1,
+          "num_cases": 2
+        }
+      }
+    },
+    "by_difficulty": {
+      "easy": {
+        "num_cases": 4,
+        "per_class": {
+          "confirmed": {
+            "tp": 10,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 10
+          },
+          "unclear": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 1
+          },
+          "missing": {
+            "tp": 23,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 23
+          }
+        },
+        "macro_f1": 1.0,
+        "quote_grounding": {
+          "quote_grounding_validity": 1.0,
+          "valid_quotes": 10,
+          "ungrounded_quotes": 0,
+          "total_predicted_confirmed": 10
+        },
+        "false_confirmations": {
+          "false_confirmation_rate": 0.0,
+          "total_false_confirmations": 0,
+          "ungrounded_only_count": 0,
+          "unsupported_claim_count": 0,
+          "ungrounded_and_unsupported_count": 0,
+          "total_predicted_confirmed": 10
+        },
+        "missing_information_detection": {
+          "tp": 23,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 23
+        },
+        "question_evaluation": {
+          "question_relevance_rate": 1.0,
+          "expected_question_recall": 1.0,
+          "question_f1": 1.0,
+          "relevant_questions": 8,
+          "total_predicted_questions": 8,
+          "matched_expected_questions": 8,
+          "total_expected_questions": 8,
+          "gaps_addressed": 14,
+          "total_gaps": 24,
+          "gap_coverage_rate": 0.5833
+        },
+        "case_exact_match": {
+          "case_exact_match_rate": 1.0,
+          "exact_match_count": 4,
+          "num_cases": 4
+        }
+      },
+      "hard": {
+        "num_cases": 1,
+        "per_class": {
+          "confirmed": {
+            "tp": 2,
+            "fp": 1,
+            "fn": 0,
+            "precision": 0.6667,
+            "recall": 1.0,
+            "f1": 0.8,
+            "support": 2
+          },
+          "unclear": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 0
+          },
+          "missing": {
+            "tp": 5,
+            "fp": 0,
+            "fn": 1,
+            "precision": 1.0,
+            "recall": 0.8333,
+            "f1": 0.9091,
+            "support": 6
+          }
+        },
+        "macro_f1": 0.5697,
+        "quote_grounding": {
+          "quote_grounding_validity": 0.6667,
+          "valid_quotes": 2,
+          "ungrounded_quotes": 1,
+          "total_predicted_confirmed": 3
+        },
+        "false_confirmations": {
+          "false_confirmation_rate": 0.3333,
+          "total_false_confirmations": 1,
+          "ungrounded_only_count": 0,
+          "unsupported_claim_count": 0,
+          "ungrounded_and_unsupported_count": 1,
+          "total_predicted_confirmed": 3
+        },
+        "missing_information_detection": {
+          "tp": 5,
+          "fp": 0,
+          "fn": 1,
+          "precision": 1.0,
+          "recall": 0.8333,
+          "f1": 0.9091,
+          "support": 6
+        },
+        "question_evaluation": {
+          "question_relevance_rate": 1.0,
+          "expected_question_recall": 1.0,
+          "question_f1": 1.0,
+          "relevant_questions": 2,
+          "total_predicted_questions": 2,
+          "matched_expected_questions": 2,
+          "total_expected_questions": 2,
+          "gaps_addressed": 3,
+          "total_gaps": 6,
+          "gap_coverage_rate": 0.5
+        },
+        "case_exact_match": {
+          "case_exact_match_rate": 0.0,
+          "exact_match_count": 0,
+          "num_cases": 1
+        }
+      },
+      "medium": {
+        "num_cases": 10,
+        "per_class": {
+          "confirmed": {
+            "tp": 35,
+            "fp": 2,
+            "fn": 1,
+            "precision": 0.9459,
+            "recall": 0.9722,
+            "f1": 0.9589,
+            "support": 36
+          },
+          "unclear": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 0
+          },
+          "missing": {
+            "tp": 59,
+            "fp": 0,
+            "fn": 1,
+            "precision": 1.0,
+            "recall": 0.9833,
+            "f1": 0.9916,
+            "support": 60
+          }
+        },
+        "macro_f1": 0.6502,
+        "quote_grounding": {
+          "quote_grounding_validity": 0.973,
+          "valid_quotes": 36,
+          "ungrounded_quotes": 1,
+          "total_predicted_confirmed": 37
+        },
+        "false_confirmations": {
+          "false_confirmation_rate": 0.0541,
+          "total_false_confirmations": 2,
+          "ungrounded_only_count": 1,
+          "unsupported_claim_count": 1,
+          "ungrounded_and_unsupported_count": 0,
+          "total_predicted_confirmed": 37
+        },
+        "missing_information_detection": {
+          "tp": 59,
+          "fp": 0,
+          "fn": 1,
+          "precision": 1.0,
+          "recall": 0.9833,
+          "f1": 0.9916,
+          "support": 60
+        },
+        "question_evaluation": {
+          "question_relevance_rate": 0.95,
+          "expected_question_recall": 0.95,
+          "question_f1": 0.95,
+          "relevant_questions": 19,
+          "total_predicted_questions": 20,
+          "matched_expected_questions": 19,
+          "total_expected_questions": 20,
+          "gaps_addressed": 25,
+          "total_gaps": 60,
+          "gap_coverage_rate": 0.4167
+        },
+        "case_exact_match": {
+          "case_exact_match_rate": 0.8,
+          "exact_match_count": 8,
+          "num_cases": 10
+        }
+      }
+    }
+  },
+  "per_case": [
+    {
+      "case_id": "BR001",
+      "category": "web_design",
+      "difficulty": "easy",
+      "confirmed": {
+        "tp": 3,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 3
+      },
+      "unclear": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 1
+      },
+      "missing": {
+        "tp": 5,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 5
+      },
+      "quote_grounding": {
+        "valid_quotes": 3,
+        "ungrounded_quotes": 0,
+        "total_predicted_confirmed": 3
+      },
+      "false_confirmations": {
+        "total_false_confirmations": 0,
+        "ungrounded_only_count": 0,
+        "unsupported_claim_count": 0,
+        "ungrounded_and_unsupported_count": 0
+      },
+      "questions": {
+        "relevant_questions": 2,
+        "total_predicted_questions": 2,
+        "matched_expected_questions": 2,
+        "total_expected_questions": 2,
+        "gaps_addressed": 4,
+        "total_gaps": 6
+      },
+      "case_exact_match": true,
+      "details": {
+        "false_confirmation_items": [],
+        "unmatched_predicted_unclear": [],
+        "missed_expected_unclear": [],
+        "unmatched_predicted_missing": [],
+        "missed_expected_missing": [],
+        "question_assessments": [
+          {
+            "question": "What budget and hosting arrangement should we use?",
+            "is_relevant": true,
+            "matches_expected_question": true,
+            "addressed_gaps": [
+              "budget",
+              "hosting"
+            ]
+          },
+          {
+            "question": "Can you provide approved clinic copy, images, address and contact details?",
+            "is_relevant": true,
+            "matches_expected_question": true,
+            "addressed_gaps": [
+              "clinic address and contact details",
+              "content and images"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "BR005",
+      "category": "web_design",
+      "difficulty": "medium",
+      "confirmed": {
+        "tp": 3,
+        "fp": 1,
+        "fn": 1,
+        "precision": 0.75,
+        "recall": 0.75,
+        "f1": 0.75,
+        "support": 4
+      },
+      "unclear": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "support": 0
+      },
+      "missing": {
+        "tp": 6,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 6
+      },
+      "quote_grounding": {
+        "valid_quotes": 3,
+        "ungrounded_quotes": 1,
+        "total_predicted_confirmed": 4
+      },
+      "false_confirmations": {
+        "total_false_confirmations": 1,
+        "ungrounded_only_count": 1,
+        "unsupported_claim_count": 0,
+        "ungrounded_and_unsupported_count": 0
+      },
+      "questions": {
+        "relevant_questions": 2,
+        "total_predicted_questions": 2,
+        "matched_expected_questions": 2,
+        "total_expected_questions": 2,
+        "gaps_addressed": 2,
+        "total_gaps": 6
+      },
+      "case_exact_match": false,
+      "details": {
+        "false_confirmation_items": [
+          {
+            "requirement": "Build a personal portfolio",
+            "quote": "Build personal portfolio",
+            "failure_type": "ungrounded_quote",
+            "quote_check": {
+              "exact_match": false,
+              "whitespace_normalized_match": false,
+              "reason": "not_found_in_client_message"
+            }
+          }
+        ],
+        "unmatched_predicted_unclear": [],
+        "missed_expected_unclear": [],
+        "unmatched_predicted_missing": [],
+        "missed_expected_missing": [],
+        "question_assessments": [
+          {
+            "question": "Can you provide the five case studies and CV?",
+            "is_relevant": true,
+            "matches_expected_question": true,
+            "addressed_gaps": [
+              "CV file"
+            ]
+          },
+          {
+            "question": "Do you have a domain and hosting?",
+            "is_relevant": true,
+            "matches_expected_question": true,
+            "addressed_gaps": [
+              "domain/hosting"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "BR014",
+      "category": "mobile_app",
+      "difficulty": "medium",
+      "confirmed": {
+        "tp": 3,
+        "fp": 1,
+        "fn": 0,
+        "precision": 0.75,
+        "recall": 1.0,
+        "f1": 0.8571,
+        "support": 3
+      },
+      "unclear": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "support": 0
+      },
+      "missing": {
+        "tp": 5,
+        "fp": 0,
+        "fn": 1,
+        "precision": 1.0,
+        "recall": 0.8333,
+        "f1": 0.9091,
+        "support": 6
+      },
+      "quote_grounding": {
+        "valid_quotes": 4,
+        "ungrounded_quotes": 0,
+        "total_predicted_confirmed": 4
+      },
+      "false_confirmations": {
+        "total_false_confirmations": 1,
+        "ungrounded_only_count": 0,
+        "unsupported_claim_count": 1,
+        "ungrounded_and_unsupported_count": 0
+      },
+      "questions": {
+        "relevant_questions": 2,
+        "total_predicted_questions": 2,
+        "matched_expected_questions": 2,
+        "total_expected_questions": 2,
+        "gaps_addressed": 2,
+        "total_gaps": 6
+      },
+      "case_exact_match": false,
+      "details": {
+        "false_confirmation_items": [
+          {
+            "requirement": "Support iOS and Android devices",
+            "quote": "Build a field-service app",
+            "failure_type": "unsupported_claim",
+            "quote_check": {
+              "exact_match": true,
+              "whitespace_normalized_match": true,
+              "reason": "valid_exact_substring"
+            }
+          }
+        ],
+        "unmatched_predicted_unclear": [],
+        "missed_expected_unclear": [],
+        "unmatched_predicted_missing": [],
+        "missed_expected_missing": [
+          "target devices"
+        ],
+        "question_assessments": [
+          {
+            "question": "How should conflicting offline edits be resolved?",
+            "is_relevant": true,
+            "matches_expected_question": true,
+            "addressed_gaps": []
+          },
+          {
+            "question": "Which devices and user roles are required?",
+            "is_relevant": true,
+            "matches_expected_question": true,
+            "addressed_gaps": [
+              "user roles",
+              "target devices"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "BR017",
+      "category": "mobile_app",
+      "difficulty": "medium",
+      "confirmed": {
+        "tp": 3,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 3
+      },
+      "unclear": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "support": 0
+      },
+      "missing": {
+        "tp": 6,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 6
+      },
+      "quote_grounding": {
+        "valid_quotes": 3,
+        "ungrounded_quotes": 0,
+        "total_predicted_confirmed": 3
+      },
+      "false_confirmations": {
+        "total_false_confirmations": 0,
+        "ungrounded_only_count": 0,
+        "unsupported_claim_count": 0,
+        "ungrounded_and_unsupported_count": 0
+      },
+      "questions": {
+        "relevant_questions": 2,
+        "total_predicted_questions": 2,
+        "matched_expected_questions": 2,
+        "total_expected_questions": 2,
+        "gaps_addressed": 4,
+        "total_gaps": 6
+      },
+      "case_exact_match": true,
+      "details": {
+        "false_confirmation_items": [],
+        "unmatched_predicted_unclear": [],
+        "missed_expected_unclear": [],
+        "unmatched_predicted_missing": [],
+        "missed_expected_missing": [],
+        "question_assessments": [
+          {
+            "question": "How many desks and locations are bookable?",
+            "is_relevant": true,
+            "matches_expected_question": true,
+            "addressed_gaps": [
+              "desk inventory"
+            ]
+          },
+          {
+            "question": "What are the cancellation and payment rules?",
+            "is_relevant": true,
+            "matches_expected_question": true,
+            "addressed_gaps": [
+              "availability rules",
+              "cancellation policy",
+              "payment/deposit rules"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "BR026",
+      "category": "ecommerce",
+      "difficulty": "medium",
+      "confirmed": {
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 4
+      },
+      "unclear": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "support": 0
+      },
+      "missing": {
+        "tp": 6,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 6
+      },
+      "quote_grounding": {
+        "valid_quotes": 4,
+        "ungrounded_quotes": 0,
+        "total_predicted_confirmed": 4
+      },
+      "false_confirmations": {
+        "total_false_confirmations": 0,
+        "ungrounded_only_count": 0,
+        "unsupported_claim_count": 0,
+        "ungrounded_and_unsupported_count": 0
+      },
+      "questions": {
+        "relevant_questions": 2,
+        "total_predicted_questions": 2,
+        "matched_expected_questions": 2,
+        "total_expected_questions": 2,
+        "gaps_addressed": 3,
+        "total_gaps": 6
+      },
+      "case_exact_match": true,
+      "details": {
+        "false_confirmation_items": [],
+        "unmatched_predicted_unclear": [],
+        "missed_expected_unclear": [],
+        "unmatched_predicted_missing": [],
+        "missed_expected_missing": [],
+        "question_assessments": [
+          {
+            "question": "Can you provide size charts and stock by variant?",
+            "is_relevant": true,
+            "matches_expected_question": true,
+            "addressed_gaps": [
+              "size chart",
+              "variant stock"
+            ]
+          },
+          {
+            "question": "What shipping and return policies should be shown?",
+            "is_relevant": true,
+            "matches_expected_question": true,
+            "addressed_gaps": [
+              "shipping/returns"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "BR030",
+      "category": "ecommerce",
+      "difficulty": "hard",
+      "confirmed": {
+        "tp": 2,
+        "fp": 1,
+        "fn": 0,
+        "precision": 0.6667,
+        "recall": 1.0,
+        "f1": 0.8,
+        "support": 2
+      },
+      "unclear": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "support": 0
+      },
+      "missing": {
+        "tp": 5,
+        "fp": 0,
+        "fn": 1,
+        "precision": 1.0,
+        "recall": 0.8333,
+        "f1": 0.9091,
+        "support": 6
+      },
+      "quote_grounding": {
+        "valid_quotes": 2,
+        "ungrounded_quotes": 1,
+        "total_predicted_confirmed": 3
+      },
+      "false_confirmations": {
+        "total_false_confirmations": 1,
+        "ungrounded_only_count": 0,
+        "unsupported_claim_count": 0,
+        "ungrounded_and_unsupported_count": 1
+      },
+      "questions": {
+        "relevant_questions": 2,
+        "total_predicted_questions": 2,
+        "matched_expected_questions": 2,
+        "total_expected_questions": 2,
+        "gaps_addressed": 3,
+        "total_gaps": 6
+      },
+      "case_exact_match": false,
+      "details": {
+        "false_confirmation_items": [
+          {
+            "requirement": "Project budget is $2,000",
+            "quote": "Budget is $2,000",
+            "failure_type": "ungrounded_and_unsupported",
+            "quote_check": {
+              "exact_match": false,
+              "whitespace_normalized_match": false,
+              "reason": "not_found_in_client_message"
+            }
+          }
+        ],
+        "unmatched_predicted_unclear": [],
+        "missed_expected_unclear": [],
+        "unmatched_predicted_missing": [],
+        "missed_expected_missing": [
+          "budget"
+        ],
+        "question_assessments": [
+          {
+            "question": "Which phone models are supported?",
+            "is_relevant": true,
+            "matches_expected_question": true,
+            "addressed_gaps": [
+              "case models/device compatibility"
+            ]
+          },
+          {
+            "question": "What character limits and preview options should engraving have?",
+            "is_relevant": true,
+            "matches_expected_question": true,
+            "addressed_gaps": [
+              "engraving character limits",
+              "preview workflow"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "BR035",
+      "category": "content_writing",
+      "difficulty": "medium",
+      "confirmed": {
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 4
+      },
+      "unclear": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "support": 0
+      },
+      "missing": {
+        "tp": 6,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 6
+      },
+      "quote_grounding": {
+        "valid_quotes": 4,
+        "ungrounded_quotes": 0,
+        "total_predicted_confirmed": 4
+      },
+      "false_confirmations": {
+        "total_false_confirmations": 0,
+        "ungrounded_only_count": 0,
+        "unsupported_claim_count": 0,
+        "ungrounded_and_unsupported_count": 0
+      },
+      "questions": {
+        "relevant_questions": 2,
+        "total_predicted_questions": 2,
+        "matched_expected_questions": 2,
+        "total_expected_questions": 2,
+        "gaps_addressed": 3,
+        "total_gaps": 6
+      },
+      "case_exact_match": true,
+      "details": {
+        "false_confirmation_items": [],
+        "unmatched_predicted_unclear": [],
+        "missed_expected_unclear": [],
+        "unmatched_predicted_missing": [],
+        "missed_expected_missing": [],
+        "question_assessments": [
+          {
+            "question": "Can you share the document and any style guide?",
+            "is_relevant": true,
+            "matches_expected_question": true,
+            "addressed_gaps": [
+              "source document",
+              "style guide"
+            ]
+          },
+          {
+            "question": "Should edits be delivered with tracked changes?",
+            "is_relevant": true,
+            "matches_expected_question": true,
+            "addressed_gaps": [
+              "tracked changes preference"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "BR043",
+      "category": "branding_design",
+      "difficulty": "easy",
+      "confirmed": {
+        "tp": 3,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 3
+      },
+      "unclear": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "support": 0
+      },
+      "missing": {
+        "tp": 6,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 6
+      },
+      "quote_grounding": {
+        "valid_quotes": 3,
+        "ungrounded_quotes": 0,
+        "total_predicted_confirmed": 3
+      },
+      "false_confirmations": {
+        "total_false_confirmations": 0,
+        "ungrounded_only_count": 0,
+        "unsupported_claim_count": 0,
+        "ungrounded_and_unsupported_count": 0
+      },
+      "questions": {
+        "relevant_questions": 2,
+        "total_predicted_questions": 2,
+        "matched_expected_questions": 2,
+        "total_expected_questions": 2,
+        "gaps_addressed": 3,
+        "total_gaps": 6
+      },
+      "case_exact_match": true,
+      "details": {
+        "false_confirmation_items": [],
+        "unmatched_predicted_unclear": [],
+        "missed_expected_unclear": [],
+        "unmatched_predicted_missing": [],
+        "missed_expected_missing": [],
+        "question_assessments": [
+          {
+            "question": "Can you provide the printer dieline and mandatory label information?",
+            "is_relevant": true,
+            "matches_expected_question": true,
+            "addressed_gaps": [
+              "dieline/dimensions",
+              "mandatory label text"
+            ]
+          },
+          {
+            "question": "What material and print finish are required?",
+            "is_relevant": true,
+            "matches_expected_question": true,
+            "addressed_gaps": [
+              "material/printing specs"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "BR049",
+      "category": "branding_design",
+      "difficulty": "easy",
+      "confirmed": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 2
+      },
+      "unclear": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "support": 0
+      },
+      "missing": {
+        "tp": 6,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 6
+      },
+      "quote_grounding": {
+        "valid_quotes": 2,
+        "ungrounded_quotes": 0,
+        "total_predicted_confirmed": 2
+      },
+      "false_confirmations": {
+        "total_false_confirmations": 0,
+        "ungrounded_only_count": 0,
+        "unsupported_claim_count": 0,
+        "ungrounded_and_unsupported_count": 0
+      },
+      "questions": {
+        "relevant_questions": 2,
+        "total_predicted_questions": 2,
+        "matched_expected_questions": 2,
+        "total_expected_questions": 2,
+        "gaps_addressed": 3,
+        "total_gaps": 6
+      },
+      "case_exact_match": true,
+      "details": {
+        "false_confirmation_items": [],
+        "unmatched_predicted_unclear": [],
+        "missed_expected_unclear": [],
+        "unmatched_predicted_missing": [],
+        "missed_expected_missing": [],
+        "question_assessments": [
+          {
+            "question": "What concept should each illustration communicate?",
+            "is_relevant": true,
+            "matches_expected_question": true,
+            "addressed_gaps": [
+              "topics per illustration"
+            ]
+          },
+          {
+            "question": "Do you have a reference style or existing deck?",
+            "is_relevant": true,
+            "matches_expected_question": true,
+            "addressed_gaps": [
+              "visual style",
+              "deck dimensions"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "BR059",
+      "category": "video_audio",
+      "difficulty": "medium",
+      "confirmed": {
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 4
+      },
+      "unclear": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "support": 0
+      },
+      "missing": {
+        "tp": 6,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 6
+      },
+      "quote_grounding": {
+        "valid_quotes": 4,
+        "ungrounded_quotes": 0,
+        "total_predicted_confirmed": 4
+      },
+      "false_confirmations": {
+        "total_false_confirmations": 0,
+        "ungrounded_only_count": 0,
+        "unsupported_claim_count": 0,
+        "ungrounded_and_unsupported_count": 0
+      },
+      "questions": {
+        "relevant_questions": 2,
+        "total_predicted_questions": 2,
+        "matched_expected_questions": 2,
+        "total_expected_questions": 2,
+        "gaps_addressed": 2,
+        "total_gaps": 6
+      },
+      "case_exact_match": true,
+      "details": {
+        "false_confirmation_items": [],
+        "unmatched_predicted_unclear": [],
+        "missed_expected_unclear": [],
+        "unmatched_predicted_missing": [],
+        "missed_expected_missing": [],
+        "question_assessments": [
+          {
+            "question": "Do you have permissions for everyone shown and interviewed?",
+            "is_relevant": true,
+            "matches_expected_question": true,
+            "addressed_gaps": [
+              "consent permissions"
+            ]
+          },
+          {
+            "question": "What donation URL and call to action should appear?",
+            "is_relevant": true,
+            "matches_expected_question": true,
+            "addressed_gaps": [
+              "donation CTA URL"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "BR062",
+      "category": "marketing_social",
+      "difficulty": "medium",
+      "confirmed": {
+        "tp": 3,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 3
+      },
+      "unclear": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "support": 0
+      },
+      "missing": {
+        "tp": 6,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 6
+      },
+      "quote_grounding": {
+        "valid_quotes": 3,
+        "ungrounded_quotes": 0,
+        "total_predicted_confirmed": 3
+      },
+      "false_confirmations": {
+        "total_false_confirmations": 0,
+        "ungrounded_only_count": 0,
+        "unsupported_claim_count": 0,
+        "ungrounded_and_unsupported_count": 0
+      },
+      "questions": {
+        "relevant_questions": 2,
+        "total_predicted_questions": 2,
+        "matched_expected_questions": 2,
+        "total_expected_questions": 2,
+        "gaps_addressed": 3,
+        "total_gaps": 6
+      },
+      "case_exact_match": true,
+      "details": {
+        "false_confirmation_items": [],
+        "unmatched_predicted_unclear": [],
+        "missed_expected_unclear": [],
+        "unmatched_predicted_missing": [],
+        "missed_expected_missing": [],
+        "question_assessments": [
+          {
+            "question": "What are the exact campaign dates and ad budget?",
+            "is_relevant": true,
+            "matches_expected_question": true,
+            "addressed_gaps": [
+              "campaign dates",
+              "ad budget"
+            ]
+          },
+          {
+            "question": "Which audience and locations should be targeted?",
+            "is_relevant": true,
+            "matches_expected_question": true,
+            "addressed_gaps": [
+              "target audience/location"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "BR064",
+      "category": "marketing_social",
+      "difficulty": "easy",
+      "confirmed": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 2
+      },
+      "unclear": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "support": 0
+      },
+      "missing": {
+        "tp": 6,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 6
+      },
+      "quote_grounding": {
+        "valid_quotes": 2,
+        "ungrounded_quotes": 0,
+        "total_predicted_confirmed": 2
+      },
+      "false_confirmations": {
+        "total_false_confirmations": 0,
+        "ungrounded_only_count": 0,
+        "unsupported_claim_count": 0,
+        "ungrounded_and_unsupported_count": 0
+      },
+      "questions": {
+        "relevant_questions": 2,
+        "total_predicted_questions": 2,
+        "matched_expected_questions": 2,
+        "total_expected_questions": 2,
+        "gaps_addressed": 4,
+        "total_gaps": 6
+      },
+      "case_exact_match": true,
+      "details": {
+        "false_confirmation_items": [],
+        "unmatched_predicted_unclear": [],
+        "missed_expected_unclear": [],
+        "unmatched_predicted_missing": [],
+        "missed_expected_missing": [],
+        "question_assessments": [
+          {
+            "question": "Which month and offer should the campaign cover?",
+            "is_relevant": true,
+            "matches_expected_question": true,
+            "addressed_gaps": [
+              "month/year",
+              "offer/content"
+            ]
+          },
+          {
+            "question": "Which email platform and consent records are available?",
+            "is_relevant": true,
+            "matches_expected_question": true,
+            "addressed_gaps": [
+              "email platform",
+              "customer consent/list hygiene"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "BR071",
+      "category": "data_dashboard",
+      "difficulty": "medium",
+      "confirmed": {
+        "tp": 5,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 5
+      },
+      "unclear": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "support": 0
+      },
+      "missing": {
+        "tp": 6,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 6
+      },
+      "quote_grounding": {
+        "valid_quotes": 5,
+        "ungrounded_quotes": 0,
+        "total_predicted_confirmed": 5
+      },
+      "false_confirmations": {
+        "total_false_confirmations": 0,
+        "ungrounded_only_count": 0,
+        "unsupported_claim_count": 0,
+        "ungrounded_and_unsupported_count": 0
+      },
+      "questions": {
+        "relevant_questions": 2,
+        "total_predicted_questions": 2,
+        "matched_expected_questions": 2,
+        "total_expected_questions": 2,
+        "gaps_addressed": 2,
+        "total_gaps": 6
+      },
+      "case_exact_match": true,
+      "details": {
+        "false_confirmation_items": [],
+        "unmatched_predicted_unclear": [],
+        "missed_expected_unclear": [],
+        "unmatched_predicted_missing": [],
+        "missed_expected_missing": [],
+        "question_assessments": [
+          {
+            "question": "Which system supplies the sales data?",
+            "is_relevant": true,
+            "matches_expected_question": true,
+            "addressed_gaps": [
+              "data source"
+            ]
+          },
+          {
+            "question": "How should net revenue be calculated and how often should data refresh?",
+            "is_relevant": true,
+            "matches_expected_question": true,
+            "addressed_gaps": [
+              "data source",
+              "refresh frequency"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "BR080",
+      "category": "data_dashboard",
+      "difficulty": "medium",
+      "confirmed": {
+        "tp": 3,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 3
+      },
+      "unclear": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "support": 0
+      },
+      "missing": {
+        "tp": 6,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 6
+      },
+      "quote_grounding": {
+        "valid_quotes": 3,
+        "ungrounded_quotes": 0,
+        "total_predicted_confirmed": 3
+      },
+      "false_confirmations": {
+        "total_false_confirmations": 0,
+        "ungrounded_only_count": 0,
+        "unsupported_claim_count": 0,
+        "ungrounded_and_unsupported_count": 0
+      },
+      "questions": {
+        "relevant_questions": 1,
+        "total_predicted_questions": 2,
+        "matched_expected_questions": 1,
+        "total_expected_questions": 2,
+        "gaps_addressed": 2,
+        "total_gaps": 6
+      },
+      "case_exact_match": true,
+      "details": {
+        "false_confirmation_items": [],
+        "unmatched_predicted_unclear": [],
+        "missed_expected_unclear": [],
+        "unmatched_predicted_missing": [],
+        "missed_expected_missing": [],
+        "question_assessments": [
+          {
+            "question": "Can you provide meter data and building identifiers?",
+            "is_relevant": true,
+            "matches_expected_question": true,
+            "addressed_gaps": [
+              "meter data access",
+              "building identifiers"
+            ]
+          },
+          {
+            "question": "What is your favorite background colour for lunch menus?",
+            "is_relevant": false,
+            "matches_expected_question": false,
+            "addressed_gaps": []
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "BR089",
+      "category": "events_translation_misc",
+      "difficulty": "medium",
+      "confirmed": {
+        "tp": 3,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 3
+      },
+      "unclear": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "support": 0
+      },
+      "missing": {
+        "tp": 6,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 6
+      },
+      "quote_grounding": {
+        "valid_quotes": 3,
+        "ungrounded_quotes": 0,
+        "total_predicted_confirmed": 3
+      },
+      "false_confirmations": {
+        "total_false_confirmations": 0,
+        "ungrounded_only_count": 0,
+        "unsupported_claim_count": 0,
+        "ungrounded_and_unsupported_count": 0
+      },
+      "questions": {
+        "relevant_questions": 2,
+        "total_predicted_questions": 2,
+        "matched_expected_questions": 2,
+        "total_expected_questions": 2,
+        "gaps_addressed": 2,
+        "total_gaps": 6
+      },
+      "case_exact_match": true,
+      "details": {
+        "false_confirmation_items": [],
+        "unmatched_predicted_unclear": [],
+        "missed_expected_unclear": [],
+        "unmatched_predicted_missing": [],
+        "missed_expected_missing": [],
+        "question_assessments": [
+          {
+            "question": "Which reporting period should the report cover?",
+            "is_relevant": true,
+            "matches_expected_question": true,
+            "addressed_gaps": [
+              "reporting period"
+            ]
+          },
+          {
+            "question": "Who supplies and approves the narrative and financial figures?",
+            "is_relevant": true,
+            "matches_expected_question": true,
+            "addressed_gaps": [
+              "narrative content"
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}
