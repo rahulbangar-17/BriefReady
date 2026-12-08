@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # BriefReady — Integrated Frontend + Backend + AI + SQL
 
 This package combines the supplied React frontend, existing FastAPI backend, Mokshagna's AI analysis module, and the PostgreSQL SQL handoff.
@@ -124,3 +125,6 @@ The module's visual variables have been adapted to the main project's neutral gr
 Note: the module uses the API paths implemented by its source project. Check endpoint
 compatibility with this integrated backend before relying on every action; the original
 React application and backend have been retained unchanged.
+=======
+# BriefReady
+>>>>>>> origin/main
