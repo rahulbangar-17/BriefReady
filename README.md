@@ -350,6 +350,9 @@ This project was developed collaboratively by the following team members:
 1. **S.Rahul Bangar** – team lead
 2. **S.Guru Poojitha** 
 3. **Mahakala Spurthi** 
-4. **[Member 4 Name]** 
-5. **[Member 5 Name]** 
-6. **[Member 6 Name]** 
+4. **S.Sarasij Reddy** 
+5. **P.Sudeshna Reddy** 
+6. **V.mokshagna**
+   #login credentials
+   login username-example@smtg.com
+   pass-1234
