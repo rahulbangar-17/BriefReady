@@ -1,0 +1,474 @@
+[
+  {
+    "case_id": "BR001",
+    "confirmed": [
+      {
+        "requirement": "Create a 4-page dental clinic website",
+        "quote": "Build a 4-page website for our dental clinic"
+      },
+      {
+        "requirement": "Include Home, Treatments, About and Contact pages",
+        "quote": "with Home, Treatments, About and Contact pages"
+      },
+      {
+        "requirement": "Launch by 15 May",
+        "quote": "Launch by 15 May."
+      }
+    ],
+    "unclear": [
+      {
+        "phrase": "welcoming",
+        "reason": "Subjective visual and copy tone; requires style references."
+      }
+    ],
+    "missing": [
+      "budget",
+      "hosting",
+      "clinic address and contact details",
+      "content and images",
+      "revision allowance"
+    ],
+    "questions": [
+      "What budget and hosting arrangement should we use?",
+      "Can you provide approved clinic copy, images, address and contact details?"
+    ]
+  },
+  {
+    "case_id": "BR005",
+    "confirmed": [
+      {
+        "requirement": "Build a personal portfolio",
+        "quote": "Build personal portfolio"
+      },
+      {
+        "requirement": "Include 5 project case studies",
+        "quote": "5 project case studies"
+      },
+      {
+        "requirement": "Include a downloadable CV",
+        "quote": "a downloadable CV"
+      },
+      {
+        "requirement": "Use a dark theme",
+        "quote": "Use a dark theme."
+      }
+    ],
+    "unclear": [],
+    "missing": [
+      "name and biography",
+      "project materials",
+      "CV file",
+      "domain/hosting",
+      "deadline",
+      "budget"
+    ],
+    "questions": [
+      "Can you provide the five case studies and CV?",
+      "Do you have a domain and hosting?"
+    ]
+  },
+  {
+    "case_id": "BR014",
+    "confirmed": [
+      {
+        "requirement": "Build a field-service app",
+        "quote": "Build a field-service app"
+      },
+      {
+        "requirement": "Support offline operation",
+        "quote": "works offline"
+      },
+      {
+        "requirement": "Sync jobs when internet returns",
+        "quote": "syncs jobs when internet returns"
+      },
+      {
+        "requirement": "Support iOS and Android devices",
+        "quote": "Build a field-service app"
+      }
+    ],
+    "unclear": [],
+    "missing": [
+      "user roles",
+      "job data fields",
+      "conflict resolution rules",
+      "security requirements",
+      "budget"
+    ],
+    "questions": [
+      "How should conflicting offline edits be resolved?",
+      "Which devices and user roles are required?"
+    ]
+  },
+  {
+    "case_id": "BR017",
+    "confirmed": [
+      {
+        "requirement": "Create an app for coworking desk bookings",
+        "quote": "booking coworking desks"
+      },
+      {
+        "requirement": "Allow booking by date and time",
+        "quote": "by date and time"
+      },
+      {
+        "requirement": "Send email confirmations",
+        "quote": "Users should receive email confirmations."
+      }
+    ],
+    "unclear": [],
+    "missing": [
+      "desk inventory",
+      "availability rules",
+      "cancellation policy",
+      "email provider",
+      "payment/deposit rules",
+      "budget"
+    ],
+    "questions": [
+      "How many desks and locations are bookable?",
+      "What are the cancellation and payment rules?"
+    ]
+  },
+  {
+    "case_id": "BR026",
+    "confirmed": [
+      {
+        "requirement": "Set up an online clothing store",
+        "quote": "Set up an online store for 8 clothing styles"
+      },
+      {
+        "requirement": "List 8 clothing styles",
+        "quote": "8 clothing styles"
+      },
+      {
+        "requirement": "Support size variants",
+        "quote": "size and colour variants"
+      },
+      {
+        "requirement": "Support colour variants",
+        "quote": "size and colour variants"
+      }
+    ],
+    "unclear": [],
+    "missing": [
+      "size chart",
+      "variant stock",
+      "product photos",
+      "shipping/returns",
+      "payment gateway",
+      "budget"
+    ],
+    "questions": [
+      "Can you provide size charts and stock by variant?",
+      "What shipping and return policies should be shown?"
+    ]
+  },
+  {
+    "case_id": "BR030",
+    "confirmed": [
+      {
+        "requirement": "Launch a store for 3D-printed phone cases",
+        "quote": "Launch a store for 3D-printed phone cases"
+      },
+      {
+        "requirement": "Allow custom text engraving",
+        "quote": "with custom text engraving."
+      },
+      {
+        "requirement": "Project budget is $2,000",
+        "quote": "Budget is $2,000"
+      }
+    ],
+    "unclear": [],
+    "missing": [
+      "case models/device compatibility",
+      "engraving character limits",
+      "preview workflow",
+      "production lead time",
+      "shipping"
+    ],
+    "questions": [
+      "Which phone models are supported?",
+      "What character limits and preview options should engraving have?"
+    ]
+  },
+  {
+    "case_id": "BR035",
+    "confirmed": [
+      {
+        "requirement": "Edit a 10-page policy document",
+        "quote": "Edit our 10-page policy document"
+      },
+      {
+        "requirement": "Correct grammar",
+        "quote": "for grammar"
+      },
+      {
+        "requirement": "Use plain English",
+        "quote": "and plain English"
+      },
+      {
+        "requirement": "Do not change the meaning",
+        "quote": "Do not change its meaning."
+      }
+    ],
+    "unclear": [],
+    "missing": [
+      "source document",
+      "style guide",
+      "legal review owner",
+      "tracked changes preference",
+      "deadline",
+      "budget"
+    ],
+    "questions": [
+      "Can you share the document and any style guide?",
+      "Should edits be delivered with tracked changes?"
+    ]
+  },
+  {
+    "case_id": "BR043",
+    "confirmed": [
+      {
+        "requirement": "Design packaging for a 250g coffee pouch",
+        "quote": "Design packaging for a 250g coffee pouch."
+      },
+      {
+        "requirement": "Include the logo",
+        "quote": "Include our logo"
+      },
+      {
+        "requirement": "Include the roast name",
+        "quote": "and roast name."
+      }
+    ],
+    "unclear": [],
+    "missing": [
+      "dieline/dimensions",
+      "mandatory label text",
+      "material/printing specs",
+      "barcode",
+      "regulatory requirements",
+      "deadline"
+    ],
+    "questions": [
+      "Can you provide the printer dieline and mandatory label information?",
+      "What material and print finish are required?"
+    ]
+  },
+  {
+    "case_id": "BR049",
+    "confirmed": [
+      {
+        "requirement": "Create 10 illustrations",
+        "quote": "Create a set of 10 presentation illustrations"
+      },
+      {
+        "requirement": "Illustrations are for a cybersecurity pitch deck",
+        "quote": "for a cybersecurity pitch deck."
+      }
+    ],
+    "unclear": [],
+    "missing": [
+      "topics per illustration",
+      "visual style",
+      "deck dimensions",
+      "licensing",
+      "source formats",
+      "deadline"
+    ],
+    "questions": [
+      "What concept should each illustration communicate?",
+      "Do you have a reference style or existing deck?"
+    ]
+  },
+  {
+    "case_id": "BR059",
+    "confirmed": [
+      {
+        "requirement": "Create a fundraising video",
+        "quote": "Create a 2-minute fundraising video"
+      },
+      {
+        "requirement": "Duration is 2 minutes",
+        "quote": "2-minute"
+      },
+      {
+        "requirement": "Use supplied photographs",
+        "quote": "using our supplied photographs"
+      },
+      {
+        "requirement": "Use supplied interviews",
+        "quote": "and interviews."
+      }
+    ],
+    "unclear": [],
+    "missing": [
+      "photos/interviews",
+      "story/message",
+      "consent permissions",
+      "voiceover/music",
+      "donation CTA URL",
+      "deadline"
+    ],
+    "questions": [
+      "Do you have permissions for everyone shown and interviewed?",
+      "What donation URL and call to action should appear?"
+    ]
+  },
+  {
+    "case_id": "BR062",
+    "confirmed": [
+      {
+        "requirement": "Run an Instagram campaign",
+        "quote": "Run a 2-week Instagram campaign"
+      },
+      {
+        "requirement": "Duration is 2 weeks",
+        "quote": "2-week"
+      },
+      {
+        "requirement": "Promote the new cafe menu",
+        "quote": "promoting our new cafe menu."
+      }
+    ],
+    "unclear": [],
+    "missing": [
+      "campaign dates",
+      "menu details",
+      "ad budget",
+      "target audience/location",
+      "creative assets",
+      "success metrics"
+    ],
+    "questions": [
+      "What are the exact campaign dates and ad budget?",
+      "Which audience and locations should be targeted?"
+    ]
+  },
+  {
+    "case_id": "BR064",
+    "confirmed": [
+      {
+        "requirement": "Prepare a monthly email campaign",
+        "quote": "Prepare a monthly email campaign"
+      },
+      {
+        "requirement": "Audience is 5,000 existing customers",
+        "quote": "for 5,000 existing customers."
+      }
+    ],
+    "unclear": [],
+    "missing": [
+      "month/year",
+      "email platform",
+      "customer consent/list hygiene",
+      "offer/content",
+      "send date",
+      "success metrics"
+    ],
+    "questions": [
+      "Which month and offer should the campaign cover?",
+      "Which email platform and consent records are available?"
+    ]
+  },
+  {
+    "case_id": "BR071",
+    "confirmed": [
+      {
+        "requirement": "Build a dashboard",
+        "quote": "Build a dashboard"
+      },
+      {
+        "requirement": "Show monthly sales",
+        "quote": "showing monthly sales"
+      },
+      {
+        "requirement": "Show refunds",
+        "quote": "refunds"
+      },
+      {
+        "requirement": "Show net revenue",
+        "quote": "and net revenue"
+      },
+      {
+        "requirement": "Cover 2024",
+        "quote": "for 2024."
+      }
+    ],
+    "unclear": [],
+    "missing": [
+      "data source",
+      "metric definitions",
+      "refresh frequency",
+      "user roles",
+      "hosting",
+      "deadline"
+    ],
+    "questions": [
+      "Which system supplies the sales data?",
+      "How should net revenue be calculated and how often should data refresh?"
+    ]
+  },
+  {
+    "case_id": "BR080",
+    "confirmed": [
+      {
+        "requirement": "Create a dashboard",
+        "quote": "Create a dashboard"
+      },
+      {
+        "requirement": "Show energy use",
+        "quote": "showing energy use"
+      },
+      {
+        "requirement": "Cover 4 office buildings",
+        "quote": "across 4 office buildings."
+      }
+    ],
+    "unclear": [],
+    "missing": [
+      "meter data access",
+      "building identifiers",
+      "measurement units",
+      "refresh frequency",
+      "comparison period",
+      "alerts"
+    ],
+    "questions": [
+      "Can you provide meter data and building identifiers?",
+      "What is your favorite background colour for lunch menus?"
+    ]
+  },
+  {
+    "case_id": "BR089",
+    "confirmed": [
+      {
+        "requirement": "Create a 10-page annual report",
+        "quote": "Create a 10-page annual report"
+      },
+      {
+        "requirement": "Use supplied financial statements",
+        "quote": "using our supplied financial statements"
+      },
+      {
+        "requirement": "Use supplied photos",
+        "quote": "and photos."
+      }
+    ],
+    "unclear": [],
+    "missing": [
+      "statements/photos",
+      "reporting period",
+      "narrative content",
+      "brand template",
+      "review/approval",
+      "deadline"
+    ],
+    "questions": [
+      "Which reporting period should the report cover?",
+      "Who supplies and approves the narrative and financial figures?"
+    ]
+  }
+]
