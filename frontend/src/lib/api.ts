@@ -14,7 +14,7 @@ function asStringArray(value: unknown, keys: string[] = ['text', 'description', 
   }).filter(Boolean)
 }
 
-function normalise(data: any): AnalysisResult {
+export function normaliseSavedAnalysis(data: any): AnalysisResult {
   const confirmedRaw = data.confirmed ?? data.confirmed_requirements ?? data.requirements?.confirmed ?? []
   const confirmed = Array.isArray(confirmedRaw) ? confirmedRaw.map((item: any) => {
     if (typeof item === 'string') return { text: item, quote: item }
@@ -39,7 +39,7 @@ function normalise(data: any): AnalysisResult {
     missing: asStringArray(data.missing ?? data.missing_information ?? data.gaps ?? data.requirements?.missing, ['text', 'description', 'reason']),
     brief,
     checklist: asStringArray(data.checklist ?? data.deliverables_checklist, ['item', 'text', 'description']),
-    questions: asStringArray(data.questions ?? data.client_questions ?? data.prioritised_questions, ['question', 'text'])
+    questions: (Array.isArray(data.questions ?? data.client_questions ?? data.prioritised_questions) ? (data.questions ?? data.client_questions ?? data.prioritised_questions).map((q: any) => typeof q === 'string' ? q : `${String(q.priority ?? 'medium').toUpperCase()} PRIORITY — ${String(q.question ?? q.text ?? '')}`).filter(Boolean) : [])
   }
 }
 
@@ -53,19 +53,36 @@ export async function analyseRequest(message: string): Promise<AnalysisResult> {
     const detail = await response.text().catch(() => '')
     throw new Error(`Analysis failed (${response.status}). ${detail || 'Check the backend URL and API route.'}`)
   }
-  return normalise(await response.json())
+  return normaliseSavedAnalysis(await response.json())
 }
 
 
-export async function saveProjectDraft(message: string): Promise<{ project_id: number; project_title: string }> {
+export async function saveProjectDraft(message: string, result: AnalysisResult, checked: boolean[] = []): Promise<{ project_id: number; project_title: string }> {
   const response = await fetch(`${API_BASE}/api/v1/projects/save`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-    body: JSON.stringify({ client_request: message })
+    body: JSON.stringify({ client_request: message, analysis_result: result, checked })
   })
   if (!response.ok) {
     const detail = await response.text().catch(() => '')
     throw new Error(`Could not save draft (${response.status}). ${detail || 'Check the backend connection.'}`)
   }
   return response.json()
+}
+
+
+export async function getSavedProjects(): Promise<Array<{ id: number; project_title: string; client_request: string; analysis_result: any; created_at: string }>> {
+  const response = await fetch(`${API_BASE}/api/v1/projects`, { headers: { Accept: 'application/json' } })
+  if (!response.ok) throw new Error(`Could not load saved projects (${response.status}).`)
+  const data = await response.json()
+  return Array.isArray(data.projects) ? data.projects : []
+}
+
+export async function updateSavedProject(id: number, result: AnalysisResult, checked: boolean[]): Promise<void> {
+  const response = await fetch(`${API_BASE}/api/v1/projects/${id}`, {
+    method: 'PUT',
+    headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+    body: JSON.stringify({ analysis_result: result, checked })
+  })
+  if (!response.ok) throw new Error(`Could not update project (${response.status}).`)
 }

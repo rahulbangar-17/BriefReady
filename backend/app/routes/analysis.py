@@ -87,135 +87,103 @@ def create_pdf(data: AnalysisRequest):
     )
 
 
-# 6. Save Project to Database
-@router.post("/projects/save")
-def save_project(
-    data: AnalysisRequest,
-    db: Session = Depends(get_db)
-):
-    brief = generate_project_brief(data.client_request)
-    deliverables = generate_deliverables(data.client_request)
+# 6. Persist the complete AI analysis and editable workspace state.
+from briefready_ai.engine import analyze_request
 
-    new_project = Project(
-        project_title=brief["project_title"],
-        client_request=data.client_request,
-        project_brief=json.dumps(brief, ensure_ascii=False),
-        deliverables=json.dumps(deliverables, ensure_ascii=False)
-    )
 
-    db.add(new_project)
-    db.commit()
-    db.refresh(new_project)
+class SaveProjectRequest(BaseModel):
+    client_request: str
+    analysis_result: dict | None = None
+    checked: list[bool] = []
 
+
+class UpdateProjectRequest(BaseModel):
+    analysis_result: dict
+    checked: list[bool] = []
+
+
+def _project_payload(project):
+    try:
+        brief = json.loads(project.project_brief)
+    except (TypeError, json.JSONDecodeError):
+        brief = project.project_brief
+    try:
+        deliverables = json.loads(project.deliverables)
+    except (TypeError, json.JSONDecodeError):
+        deliverables = []
+    try:
+        analysis = json.loads(project.analysis_result) if project.analysis_result else None
+    except (TypeError, json.JSONDecodeError):
+        analysis = None
     return {
-        "message": "Project saved successfully",
-        "project_id": new_project.id,
-        "project_title": new_project.project_title
+        "id": project.id, "project_title": project.project_title,
+        "client_request": project.client_request, "project_brief": brief,
+        "deliverables": deliverables, "analysis_result": analysis,
+        "created_at": project.created_at,
     }
-# 7. Retrieve All Saved Projects
+
+
+@router.post("/projects/save")
+def save_project(data: SaveProjectRequest, db: Session = Depends(get_db)):
+    if not data.client_request.strip():
+        raise HTTPException(status_code=422, detail="Client request cannot be empty.")
+    analysis = data.analysis_result or analyze_request(data.client_request)
+    brief_data = analysis.get("brief", {})
+    brief_text = brief_data if isinstance(brief_data, str) else json.dumps(brief_data, ensure_ascii=False)
+    checklist = analysis.get("checklist", [])
+    checklist_text = json.dumps(checklist, ensure_ascii=False)
+    analysis["checked"] = data.checked or [False] * len(checklist)
+    title = (brief_data.get("project_overview") if isinstance(brief_data, dict) else str(brief_data).splitlines()[0] if brief_data else "") or "Untitled project"
+    new_project = Project(
+        project_title=title[:200], client_request=data.client_request.strip(),
+        project_brief=brief_text, deliverables=checklist_text,
+        analysis_result=json.dumps(analysis, ensure_ascii=False),
+    )
+    try:
+        db.add(new_project)
+        db.commit()
+        db.refresh(new_project)
+        return {"message": "Project and analysis saved.", "project_id": new_project.id,
+                "project_title": new_project.project_title}
+    except Exception:
+        db.rollback()
+        raise HTTPException(status_code=500, detail="Could not save project to the database.")
+
+
 @router.get("/projects")
 def get_all_projects(db: Session = Depends(get_db)):
+    projects = db.query(Project).order_by(Project.created_at.desc()).all()
+    return {"total_projects": len(projects), "projects": [_project_payload(p) for p in projects]}
 
-    projects = db.query(Project).order_by(
-        Project.created_at.desc()
-    ).all()
 
-    result = []
-
-    for project in projects:
-        result.append({
-            "id": project.id,
-            "project_title": project.project_title,
-            "client_request": project.client_request,
-            "project_brief": json.loads(project.project_brief),
-            "deliverables": json.loads(project.deliverables),
-            "created_at": project.created_at
-        })
-
-    return {
-        "total_projects": len(result),
-        "projects": result
-    }
-# 8. Retrieve Individual Project
 @router.get("/projects/{project_id}")
 def get_project(project_id: int, db: Session = Depends(get_db)):
+    item = db.query(Project).filter(Project.id == project_id).first()
+    if not item:
+        raise HTTPException(status_code=404, detail="Project not found")
+    return _project_payload(item)
 
-    project = db.query(Project).filter(
-        Project.id == project_id
-    ).first()
 
-    if not project:
-        return {
-            "message": "Project not found"
-        }
-
-    return {
-        "id": project.id,
-        "project_title": project.project_title,
-        "client_request": project.client_request,
-        "project_brief": json.loads(project.project_brief),
-        "deliverables": json.loads(project.deliverables),
-        "created_at": project.created_at
-    }
-# 9. Delete Saved Project
-@router.delete("/projects/{project_id}")
-def delete_project(
-    project_id: int,
-    db: Session = Depends(get_db)
-):
-
-    project = db.query(Project).filter(
-        Project.id == project_id
-    ).first()
-
-    if not project:
-        raise HTTPException(
-            status_code=404,
-            detail="Project not found"
-        )
-
-    db.delete(project)
-    db.commit()
-
-    return {
-        "message": "Project deleted successfully",
-        "project_id": project_id
-    }
-
-# 10. Update Saved Project
 @router.put("/projects/{project_id}")
-def update_project(
-    project_id: int,
-    data: ProjectUpdateRequest,
-    db: Session = Depends(get_db)
-):
-    project = db.query(Project).filter(
-        Project.id == project_id
-    ).first()
-
-    if not project:
-        raise HTTPException(
-            status_code=404,
-            detail="Project not found"
-        )
-
-    brief = generate_project_brief(data.client_request)
-    deliverables = generate_deliverables(data.client_request)
-
-    project.project_title = brief["project_title"]
-    project.client_request = data.client_request
-    project.project_brief = json.dumps(
-        brief, ensure_ascii=False
-    )
-    project.deliverables = json.dumps(
-        deliverables, ensure_ascii=False
-    )
-
+def update_project(project_id: int, data: UpdateProjectRequest, db: Session = Depends(get_db)):
+    item = db.query(Project).filter(Project.id == project_id).first()
+    if not item:
+        raise HTTPException(status_code=404, detail="Project not found")
+    analysis = data.analysis_result
+    analysis["checked"] = data.checked
+    brief = analysis.get("brief", "")
+    item.project_brief = brief if isinstance(brief, str) else json.dumps(brief, ensure_ascii=False)
+    item.deliverables = json.dumps(analysis.get("checklist", []), ensure_ascii=False)
+    item.analysis_result = json.dumps(analysis, ensure_ascii=False)
     db.commit()
-    db.refresh(project)
+    return {"project_id": item.id, "message": "Project updated."}
 
-    return {
-        "message": "Project updated successfully",
-        "project_id": project.id,
-        "project_title": project.project_title
-    }
+
+@router.delete("/projects/{project_id}")
+def delete_project(project_id: int, db: Session = Depends(get_db)):
+    item = db.query(Project).filter(Project.id == project_id).first()
+    if not item:
+        raise HTTPException(status_code=404, detail="Project not found")
+    db.delete(item)
+    db.commit()
+    return {"message": "Project deleted."}

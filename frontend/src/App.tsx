@@ -1,38 +1,16 @@
-import { useState, useMemo } from "react";
+import { useState, useMemo, useEffect } from "react";
 import type { FormEvent } from "react";
 import {
   AlertCircle, ArrowRight, Check, CheckCircle2, ChevronDown, CircleHelp,
   ClipboardCheck, Copy, FileText, HelpCircle, LayoutDashboard, Loader2,
   LogOut, Menu, MessageSquareText, Plus, Send, Settings, ShieldCheck,
   Sparkles, Upload, WandSparkles, X, Home, CircleHelp as QuestionsIcon,
-  ClipboardList, CheckCircle, History, Clock3
+  ClipboardList, CheckCircle, History, Clock3, Bot
 } from 'lucide-react'
-import { analyseRequest, saveProjectDraft } from './lib/api'
+import { analyseRequest, saveProjectDraft, getSavedProjects, normaliseSavedAnalysis, updateSavedProject } from './lib/api'
 import type { AnalysisResult } from './types'
 
 const example = 'Hey, can you build us a website? Nothing fancy, just something modern that shows our services and lets people contact us. Should be quick, right?'
-
-const demoResult: AnalysisResult = {
-  confirmed: [
-    { text: 'Build a website', quote: 'can you build us a website?' },
-    { text: 'Include a services section', quote: 'shows our services' },
-    { text: 'Include a way for visitors to contact the business', quote: 'lets people contact us' }
-  ],
-  unclear: [
-    '“Nothing fancy” — the expected level of design and functionality is not defined.',
-    '“Modern” — no visual references, style direction or brand guidelines are provided.',
-    '“Quick” — no specific delivery date or timeline is stated.'
-  ],
-  missing: ['Number of pages', 'Budget or price range', 'Deadline and milestones', 'Revision rounds', 'Who supplies the website content', 'Hosting and domain arrangements'],
-  brief: `Project: Business website\n\nObjective: Create a website that presents the business's services and gives visitors a way to contact the business.\n\nConfirmed scope:\n• Website build\n• Services information section\n• Contact method\n\nOpen items to confirm before work begins:\n• Number of pages and required functionality\n• Visual direction and meaning of “modern”\n• Budget, deadline and revision rounds\n• Content ownership, domain and hosting`,
-  checklist: ['Confirm page count and sitemap', 'Collect logo, brand assets and website content', 'Agree on visual references and design direction', 'Confirm contact method (form, email or phone)', 'Agree on budget, deadline and revision rounds', 'Confirm domain and hosting responsibility'],
-  questions: [
-    'How many pages do you need, and what content should each page include?',
-    'Could you share 2–3 websites that match the modern style you have in mind?',
-    'What is your target launch date and budget range?',
-    'How many rounds of revisions should be included?'
-  ]
-}
 
 function downloadBrief(content: string) {
   const blob = new Blob([content], { type: 'text/plain;charset=utf-8' })
@@ -62,10 +40,98 @@ export default function App() {
     try { return JSON.parse(localStorage.getItem('briefready-saved-drafts') || '[]') } catch { return [] }
   })
   const [saveNotice, setSaveNotice] = useState('')
+  const [currentProjectId, setCurrentProjectId] = useState<number | null>(null)
   const [approvalStatus, setApprovalStatus] = useState<'In review' | 'Approved'>('In review')
   const [versions, setVersions] = useState<Array<{ id: string; label: string; content: string; createdAt: string }>>([])
+  const [chatInput, setChatInput] = useState('')
+  const [chatMessages, setChatMessages] = useState<Array<{ role: 'assistant' | 'user'; text: string }>>([{ role: 'assistant', text: 'Hi! I’m your BriefReady assistant. Ask me about requirements, missing details, client questions, project risks or your generated brief.' }])
+
+  useEffect(() => {
+    let mounted = true
+    getSavedProjects().then(projects => {
+      if (!mounted) return
+      const remote = projects.filter(p => p.analysis_result).map(p => {
+        const stored = p.analysis_result
+        const result = normaliseSavedAnalysis(stored)
+        return {
+          id: String(p.id), title: p.project_title || 'Untitled brief',
+          message: p.client_request, result,
+          checked: Array.isArray(stored.checked) ? stored.checked : result.checklist.map(() => false),
+          savedAt: p.created_at ? new Date(p.created_at).toLocaleString() : 'Saved to database'
+        }
+      })
+      setSavedDrafts(remote)
+      localStorage.setItem('briefready-saved-drafts', JSON.stringify(remote))
+    }).catch(err => console.warn('Could not load saved projects from backend:', err))
+    return () => { mounted = false }
+  }, [])
 
   const completion = useMemo(() => result?.checklist.length ? Math.round(checked.filter(Boolean).length / result.checklist.length * 100) : 0, [checked, result])
+  const [scopeUpdate, setScopeUpdate] = useState('')
+  const [meetingNotes, setMeetingNotes] = useState('')
+  const [scopeFindings, setScopeFindings] = useState<string[]>([])
+  const [meetingSummary, setMeetingSummary] = useState('')
+  const [clientAnswers, setClientAnswers] = useState<Record<number, string>>({})
+  const [approvalNote, setApprovalNote] = useState('')
+
+  const intelligence = useMemo(() => {
+    const source = message.toLowerCase()
+    const has = (terms: string[]) => terms.some(term => source.includes(term))
+    const fields = [
+      ['Budget', has(['budget', '₹', 'inr', 'usd', '$', 'cost range'])],
+      ['Deadline', has(['deadline', 'due date', 'within ', 'launch date', 'delivery date'])],
+      ['Audience / user volume', has(['users', 'customers', 'patients', 'concurrent'])],
+      ['Platform', has(['website', 'web app', 'mobile app', 'android', 'ios'])],
+      ['Integrations', has(['api', 'integrat', 'gateway', 'third-party'])],
+      ['Acceptance criteria', has(['acceptance criteria', 'sign-off', 'definition of done'])],
+    ]
+    const score = result ? Math.round((fields.filter(x => x[1]).length / fields.length) * 100) : 0
+    const domain = /hospital|patient|doctor|clinic|medical/.test(source) ? 'Healthcare' :
+      /grocery|groceries|cart|delivery|retail|shop/.test(source) ? 'Commerce & delivery' :
+      /school|student|teacher|course/.test(source) ? 'Education' :
+      /restaurant|food/.test(source) ? 'Food service' : 'General business'
+    const stack = domain === 'Healthcare'
+      ? ['React / Next.js frontend', 'FastAPI backend', 'PostgreSQL database', 'Role-based access control', 'Encrypted storage and audit logging']
+      : domain === 'Commerce & delivery'
+      ? ['React / Next.js frontend', 'FastAPI backend', 'PostgreSQL database', 'Payment gateway integration', 'Maps / delivery tracking API']
+      : ['React frontend', 'FastAPI backend', 'PostgreSQL database', 'Cloud object storage', 'Email / notification provider']
+    const risks = [
+      ...(result?.missing.length ? ['Scope and delivery commitments may be unreliable until missing information is confirmed.'] : []),
+      ...( /payment|upi|card|billing/.test(source) ? ['Payment integration requires gateway selection, failure handling, refunds and security review.'] : []),
+      ...( /patient|medical|health|hospital/.test(source) ? ['Sensitive health information requires strict access controls, audit trails and applicable privacy review.'] : []),
+      ...( /delivery|tracking|location|maps/.test(source) ? ['Real-time location and delivery status depend on third-party services, device permissions and network availability.'] : []),
+      ...( /simultaneously|scale|scalable|multiple branches/.test(source) ? ['Concurrency and multi-branch behaviour need load testing and clear data-isolation rules.'] : []),
+      ...( /ai|artificial intelligence|recommendation/.test(source) ? ['AI-generated outputs need human review, evaluation and clear limits before production use.'] : []),
+    ]
+    if (!risks.length) risks.push('Confirm scope, ownership, security, integrations and acceptance criteria before committing to delivery.')
+    const conflictPairs: Array<[RegExp, RegExp, string]> = [
+      [/cancel.{0,35}(anytime|at any time)/i, /cannot.{0,35}cancel|no cancellation/i, 'Order cancellation rules appear contradictory.'],
+      [/unlimited.{0,25}revision/i, /limited.{0,25}revision|\d+ rounds? of revision/i, 'Revision limits appear contradictory.'],
+      [/cash on delivery/i, /online payment only|no cash/i, 'Payment method instructions may conflict.'],
+      [/public access/i, /private access|authorized users only/i, 'Access requirements may conflict.'],
+    ]
+    const conflicts = conflictPairs.filter(([a, b]) => a.test(source) && b.test(source)).map(x => x[2])
+    const hours = Math.max(40, (result?.confirmed.length || 1) * 12 + (result?.checklist.length || 0) * 5)
+    return { fields, score, domain, stack, risks, conflicts, hours, costLow: hours * 25, costHigh: hours * 60 }
+  }, [message, result])
+
+  function analyseScopeUpdate() {
+    if (!scopeUpdate.trim() || !message.trim()) return
+    const terms = scopeUpdate.toLowerCase().match(/[a-z]{4,}/g) || []
+    const original = new Set((message.toLowerCase().match(/[a-z]{4,}/g) || []))
+    const additions = [...new Set(terms.filter(term => !original.has(term)))].slice(0, 12)
+    setScopeFindings(additions.length
+      ? [`Potential scope addition: ${scopeUpdate.trim()}`, `New terms not present in the original request: ${additions.join(', ')}.`, 'Review with the client; this is a keyword comparison, not a definitive contractual scope decision.']
+      : ['No obvious new keywords were found. Review the wording manually because a semantic change may not introduce new keywords.'])
+  }
+
+  function summariseMeeting() {
+    const lines = meetingNotes.split(/(?<=[.!?])\\s+|\n+/).map(x => x.trim()).filter(Boolean)
+    const decisions = lines.filter(x => /agree|approved|decided|will use|must|should/i.test(x))
+    const actions = lines.filter(x => /todo|action|follow up|send|provide|confirm|prepare/i.test(x))
+    setMeetingSummary(`MEETING SUMMARY\n${lines.slice(0, 5).join('\n') || 'No meeting notes provided.'}\n\nPOSSIBLE DECISIONS\n${decisions.join('\n') || 'No explicit decisions detected.'}\n\nFOLLOW-UPS\n${actions.join('\n') || 'No explicit follow-ups detected.'}\n\nReview this draft: it is extracted using text patterns, not an automatic speech or transcription service.`)
+  }
+
 
   async function handleAnalyse() {
     if (!message.trim()) return
@@ -73,19 +139,51 @@ export default function App() {
     try {
       const data = await analyseRequest(message.trim())
       setResult(data)
+      setCurrentProjectId(null)
       setChecked(data.checklist.map(() => false))
       setActive('Output')
     } catch (e) {
       setError(e instanceof Error ? e.message : 'Could not connect to the analysis service.')
-      setResult(demoResult)
-      setChecked(demoResult.checklist.map(() => false))
-      setActive('Output')
-      setDemo(true)
+      setResult(null)
+      setDemo(false)
     } finally { setLoading(false) }
   }
 
   function copy(text: string) {
     void navigator.clipboard?.writeText(text)
+  }
+
+  function sendChatMessage(text = chatInput) {
+    const prompt = text.trim()
+    if (!prompt) return
+    setChatMessages(old => [...old, { role: 'user', text: prompt }])
+    setChatInput('')
+    const q = prompt.toLowerCase()
+    let answer = ''
+    if (!result) {
+      answer = `I can help you prepare a stronger brief. Start by pasting the client’s original request under “New Brief” and select Generate Brief. Then I can use the confirmed requirements, unclear statements, missing information and questions shown in your workspace to guide you.
+
+You can also ask me how to write a better client question or what information a project brief should contain.`
+    } else if (q.includes('missing') || q.includes('gap') || q.includes('unclear')) {
+      answer = `Here are the details that still need clarification:
+
+${result.missing.length ? result.missing.map((x, i) => `${i + 1}. ${x}`).join('\n') : 'No missing information was flagged.'}
+
+${result.unclear.length ? `Unclear statements:\n${result.unclear.map((x, i) => `${i + 1}. ${x}`).join('\n')}` : ''}`
+    } else if (q.includes('question') || q.includes('ask client') || q.includes('client')) {
+      answer = result.questions.length ? `Suggested questions for your client:\n\n${result.questions.map((x, i) => `${i + 1}. ${x}`).join('\n')}` : 'No client questions were generated for this brief.'
+    } else if (q.includes('requirement') || q.includes('confirmed')) {
+      answer = result.confirmed.length ? `The confirmed requirements are:\n\n${result.confirmed.map((x, i) => `${i + 1}. ${x.text}\n   Evidence: “${x.quote}”`).join('\n\n')}` : 'No confirmed requirements are available yet.'
+    } else if (q.includes('risk') || q.includes('scope')) {
+      answer = `Potential areas to review before committing to the scope:\n\n${result.missing.length ? result.missing.map(x => `• ${x}`).join('\n') : 'The analysis did not flag missing information.'}\n\nConfirm the deliverables, exclusions, integrations, budget and deadline with the client. Treat any new request after approval as a possible scope change.`
+    } else if (q.includes('summar') || q.includes('brief') || q.includes('project')) {
+      answer = `Here’s the current project brief:\n\n${result.brief || 'The brief is empty. Edit or generate it first.'}`
+    } else if (q.includes('checklist') || q.includes('deliverable')) {
+      answer = result.checklist.length ? `Current deliverables checklist:\n\n${result.checklist.map((x, i) => `${checked[i] ? '☑' : '☐'} ${x}`).join('\n')}` : 'No deliverables have been generated yet.'
+    } else {
+      answer = `I can help with this project using the current workspace analysis. Try asking about confirmed requirements, missing information, unclear statements, client questions, deliverables, project risks or a summary of the brief.\n\n${result.confirmed.length} confirmed requirements · ${result.unclear.length} unclear statements · ${result.missing.length} missing details.`
+    }
+    window.setTimeout(() => setChatMessages(old => [...old, { role: 'assistant', text: answer }]), 250)
   }
 
   const briefText = result ? result.brief : ''
@@ -98,21 +196,36 @@ export default function App() {
 
   async function saveDraft() {
     if (!result) return
-    const draft = { id: `${Date.now()}`, title: (result.brief.split('\n')[0] || 'Untitled brief').slice(0, 70), message, result, checked, savedAt: new Date().toLocaleString() }
-    const next = [draft, ...savedDrafts]
-    setVersions(old => [{ id: draft.id, label: `Version ${old.length + 1}`, content: result.brief, createdAt: draft.savedAt }, ...old])
-    setSavedDrafts(next)
-    localStorage.setItem('briefready-saved-drafts', JSON.stringify(next))
+    setSaveNotice('Saving to the database...')
     try {
-      const saved = await saveProjectDraft(message.trim())
-      setSaveNotice(`Draft saved to PostgreSQL (Project #${saved.project_id}).`)
+      let projectId = currentProjectId
+      let projectTitle = ''
+      if (currentProjectId !== null) {
+        await updateSavedProject(currentProjectId, result, checked)
+        projectTitle = result.brief.split('\n')[0] || 'Untitled brief'
+      } else {
+        const saved = await saveProjectDraft(message.trim(), result, checked)
+        projectId = saved.project_id
+        projectTitle = saved.project_title
+        setCurrentProjectId(saved.project_id)
+      }
+      const draft = {
+        id: String(projectId),
+        title: (projectTitle || (result.brief.split('\n')[0] || 'Untitled brief')).slice(0, 70),
+        message, result, checked, savedAt: new Date().toLocaleString()
+      }
+      const next = [draft, ...savedDrafts.filter(item => item.id !== draft.id)]
+      setVersions(old => [{ id: draft.id, label: `Version ${old.length + 1}`, content: result.brief, createdAt: draft.savedAt }, ...old])
+      setSavedDrafts(next)
+      localStorage.setItem('briefready-saved-drafts', JSON.stringify(next))
+      setSaveNotice(`Saved permanently to PostgreSQL (Project #${projectId}).`)
     } catch (e) {
       setSaveNotice(e instanceof Error ? e.message : 'Draft could not be saved to the database.')
     }
   }
 
   function openDraft(draft: (typeof savedDrafts)[number]) {
-    setMessage(draft.message); setResult(draft.result); setChecked(draft.checked); setDemo(false); setActive('Output'); setSaveNotice('')
+    setMessage(draft.message); setResult(draft.result); setCurrentProjectId(Number(draft.id) || null); setChecked(draft.checked); setDemo(false); setActive('Output'); setSaveNotice('')
     document.getElementById('workspace')?.scrollIntoView({ behavior: 'smooth' })
   }
 
@@ -247,6 +360,7 @@ export default function App() {
               <button className={`nav-item ${active === 'Deliverables' ? 'selected' : ''}`} onClick={() => { setActive('Deliverables'); setMobileNav(false) }}><ClipboardList size={18} /> Deliverables</button>
               <button className={`nav-item ${active === 'Review & Approval' ? 'selected' : ''}`} onClick={() => { setActive('Review & Approval'); setMobileNav(false) }}><CheckCircle size={18} /> Review &amp; Approval</button>
               <button className={`nav-item ${active === 'Version History' ? 'selected' : ''}`} onClick={() => { setActive('Version History'); setMobileNav(false) }}><History size={18} /> Version History</button>
+              <button className={`nav-item ${active === 'Intelligence Hub' ? 'selected' : ''}`} onClick={() => { setActive('Intelligence Hub'); setMobileNav(false) }}><Sparkles size={18} /> Intelligence Hub</button>
             </nav>
             <div className="sidebar-bottom">
               <div className="help-card"><div className="help-icon"><CircleHelp size={17} /></div><strong>Need a hand?</strong><p>Learn how to turn a client message into a clear brief.</p><button onClick={() => setMessage(example)}>Try an example <ArrowRight size={14} /></button></div>
@@ -276,10 +390,10 @@ export default function App() {
 
               {active === 'New Brief' && <>
                 <section className="welcome"><div><div className="eyebrow"><Sparkles size={14} /> YOUR AI BRIEFING ASSISTANT</div><h1>Make every brief <span>crystal clear.</span></h1><p>Paste the client's original message. BriefReady separates confirmed requirements, unclear statements and missing details.</p></div><div className="welcome-art"><div className="art-card art-back"><span className="art-line long" /><span className="art-line" /><span className="art-line short" /></div><div className="art-card art-front"><div className="art-check"><Check size={17} /></div><span className="art-line long" /><span className="art-line" /><span className="art-line short" /><div className="art-tag">Brief ready</div></div></div></section>
-                <section className="input-panel"><div className="panel-heading"><div className="step-number">01</div><div><h2>Paste the client's request</h2><p>Start with the message exactly as you received it. Don't clean it up.</p></div><span className="input-chip"><MessageSquareText size={14} /> Raw input</span></div><textarea value={message} onChange={e => setMessage(e.target.value)} placeholder="Paste a WhatsApp message, email, or client note here..." /><div className="input-footer"><button className="text-button" onClick={() => setMessage(example)}><Sparkles size={15} /> Use sample request</button><span>{message.length} characters</span><button className="primary-button" disabled={!message.trim() || loading} onClick={handleAnalyse}>{loading ? <><Loader2 className="spin" size={17} /> Analysing...</> : <>Generate Brief <ArrowRight size={17} /></>}</button></div>{error && <div className="error-note"><AlertCircle size={16} /><span>{error} {demo && 'Showing sample analysis so you can preview the interface.'}</span></div>}</section>
+                <section className="input-panel"><div className="panel-heading"><div className="step-number">01</div><div><h2>Paste the client's request</h2><p>Start with the message exactly as you received it. Don't clean it up.</p></div><span className="input-chip"><MessageSquareText size={14} /> Raw input</span></div><textarea value={message} onChange={e => setMessage(e.target.value)} placeholder="Paste a WhatsApp message, email, or client note here..." /><div className="input-footer"><button className="text-button" onClick={() => setMessage(example)}><Sparkles size={15} /> Use sample request</button><span>{message.length} characters</span><button className="primary-button" disabled={!message.trim() || loading} onClick={handleAnalyse}>{loading ? <><Loader2 className="spin" size={17} /> Analysing...</> : <>Generate Brief <ArrowRight size={17} /></>}</button></div>{error && <div className="error-note"><AlertCircle size={16} /><span>{error}</span></div>}</section>
               </>}
 
-              {active === 'My Briefs' && <section className="saved-briefs-page"><div className="eyebrow"><FileText size={14} /> YOUR WORKSPACE</div><h1>My Briefs</h1><p className="settings-intro">Drafts saved in this browser. Reopen one to continue editing.</p>{savedDrafts.length ? <div className="saved-drafts-list">{savedDrafts.map(d => <article className="saved-draft-card" key={d.id}><div><h2>{d.title}</h2><p>Saved {d.savedAt}</p><small>{d.message.slice(0, 150)}{d.message.length > 150 ? '…' : ''}</small></div><button className="secondary-button" onClick={() => openDraft(d)}>Open brief <ArrowRight size={14} /></button></article>)}</div> : <div className="saved-empty"><FileText size={25} /><h2>No saved briefs yet</h2><p>Analyse a client request, then choose Save draft.</p><button className="primary-button" onClick={() => setActive('New Brief')}>Create a brief <ArrowRight size={15} /></button></div>}</section>}
+              {active === 'My Briefs' && <section className="saved-briefs-page"><div className="eyebrow"><FileText size={14} /> YOUR WORKSPACE</div><h1>My Briefs</h1><p className="settings-intro">Projects saved in PostgreSQL. Reopen one after refreshing the application.</p>{savedDrafts.length ? <div className="saved-drafts-list">{savedDrafts.map(d => <article className="saved-draft-card" key={d.id}><div><h2>{d.title}</h2><p>Saved {d.savedAt}</p><small>{d.message.slice(0, 150)}{d.message.length > 150 ? '…' : ''}</small></div><button className="secondary-button" onClick={() => openDraft(d)}>Open brief <ArrowRight size={14} /></button></article>)}</div> : <div className="saved-empty"><FileText size={25} /><h2>No saved briefs yet</h2><p>Analyse a client request, then choose Save draft.</p><button className="primary-button" onClick={() => setActive('New Brief')}>Create a brief <ArrowRight size={15} /></button></div>}</section>}
 
               {active === 'Client Questions' && <section className="settings-page"><div className="eyebrow"><QuestionsIcon size={14} /> CLIENT COMMUNICATION</div><h1>Client Questions</h1><p className="settings-intro">Clarify open points before confirming the project scope.</p>{result?.questions.length ? result.questions.map((q, i) => <article className="saved-draft-card" key={i}><div><h2>Question {i + 1}</h2><p>{q}</p></div><button className="secondary-button" onClick={() => copy(q)}><Copy size={14} /> Copy</button></article>) : <div className="saved-empty"><h2>No questions yet</h2><p>Generate a brief to create prioritised questions for your client.</p><button className="primary-button" onClick={() => setActive('New Brief')}>Create a brief</button></div>}</section>}
 
@@ -287,7 +401,34 @@ export default function App() {
 
               {active === 'Review & Approval' && <section className="settings-page"><div className="eyebrow"><CheckCircle size={14} /> FINAL REVIEW</div><h1>Review &amp; Approval</h1><p className="settings-intro">Review the current brief before marking it ready for approval.</p><div className="settings-card"><h2>Review status: {approvalStatus}</h2><p>{result ? 'A brief is available for review.' : 'Generate a brief before starting review.'}</p>{result && <><textarea className="brief-editor" readOnly value={result.brief} /><div className="result-actions"><button className="secondary-button" onClick={() => setApprovalStatus('In review')}>Keep in review</button><button className="primary-button" onClick={() => setApprovalStatus('Approved')}>Mark approved <Check size={14} /></button></div></>}</div></section>}
 
-              {active === 'Version History' && <section className="settings-page"><div className="eyebrow"><History size={14} /> CHANGE TRACKING</div><h1>Version History</h1><p className="settings-intro">Snapshots are created whenever you save a draft in this browser.</p>{versions.length ? versions.map(v => <article className="saved-draft-card" key={v.id}><div><h2>{v.label}</h2><p><Clock3 size={12} /> {v.createdAt}</p><small>{v.content.slice(0, 160)}</small></div><button className="secondary-button" onClick={() => { if (result) setResult({ ...result, brief: v.content }); setActive('Output') }}>Restore version</button></article>) : <div className="saved-empty"><h2>No versions yet</h2><p>Save a draft to create the first version snapshot.</p></div>}</section>}
+              {active === 'Version History' && <section className="settings-page"><div className="eyebrow"><History size={14} /> CHANGE TRACKING</div><h1>Version History</h1><p className="settings-intro">Snapshots are created whenever you save a draft.</p>{versions.length ? versions.map(v => <article className="saved-draft-card" key={v.id}><div><h2>{v.label}</h2><p><Clock3 size={12} /> {v.createdAt}</p><small>{v.content.slice(0, 160)}</small></div><button className="secondary-button" onClick={() => { if (result) setResult({ ...result, brief: v.content }); setActive('Output') }}>Restore version</button></article>) : <div className="saved-empty"><h2>No versions yet</h2><p>Save a draft to create the first version snapshot.</p></div>}</section>}
+
+
+              {active === 'Intelligence Hub' && <section className="intelligence-page">
+                <div className="eyebrow"><Sparkles size={14} /> BRIEFREADY PROJECT INTELLIGENCE</div>
+                <h1>Project Intelligence Hub</h1>
+                <p className="settings-intro">Turn the current brief into readiness signals, scope checks, risks and a practical handover. Estimates are indicative and must be validated.</p>
+                {!result ? <div className="saved-empty"><h2>Analyse a client request first</h2><p>The Intelligence Hub uses the current project's source message and analysis.</p><button className="primary-button" onClick={() => setActive('New Brief')}>Create a brief</button></div> : <>
+                  <div className="intelligence-score-grid">
+                    <article className="intelligence-tile"><span>PROJECT READINESS</span><strong>{intelligence.score}%</strong><small>Based on 6 information categories found in the request.</small></article>
+                    <article className="intelligence-tile"><span>PROJECT DOMAIN</span><strong>{intelligence.domain}</strong><small>Inferred from the client's wording.</small></article>
+                    <article className="intelligence-tile"><span>ESTIMATED EFFORT</span><strong>{intelligence.hours}–{Math.round(intelligence.hours * 1.5)} hrs</strong><small>Early planning estimate only.</small></article>
+                  </div>
+                  <div className="intelligence-grid">
+                    <article className="settings-card"><h2>Readiness & missing details</h2><p>These checks show whether the request mentions key planning information.</p>{intelligence.fields.map(([label, present]) => <div className="intelligence-line" key={String(label)}><span>{String(label)}</span><b className={present ? 'signal-good' : 'signal-warn'}>{present ? 'Mentioned' : 'Not found'}</b></div>)}</article>
+                    <article className="settings-card"><h2>Risk analysis</h2><p>Potential delivery risks inferred from the request.</p>{intelligence.risks.map((risk, i) => <div className="intelligence-risk" key={i}><b>Risk {i + 1}</b><p>{risk}</p></div>)}</article>
+                    <article className="settings-card"><h2>Technology recommendations</h2><p>Suggested starting stack; confirm hosting, compliance and team skills.</p><ul className="intelligence-list">{intelligence.stack.map(x => <li key={x}>{x}</li>)}</ul></article>
+                    <article className="settings-card"><h2>Budget planning range</h2><p>Illustrative calculation using {intelligence.hours}–{Math.round(intelligence.hours * 1.5)} hours at ₹25–₹60/hour. Replace these assumptions with local rates and a detailed estimate.</p><strong className="intelligence-budget">₹{Math.round(intelligence.costLow).toLocaleString('en-IN')} – ₹{Math.round(intelligence.costHigh * 1.5).toLocaleString('en-IN')}</strong><small>Not a quotation; excludes taxes, vendor fees and scope changes.</small></article>
+                  </div>
+                  <article className="settings-card intelligence-wide"><h2>Requirement conflict detector</h2><p>Checks for a small set of common contradictory instructions. Absence of a flag does not prove the brief is conflict-free.</p>{intelligence.conflicts.length ? intelligence.conflicts.map((x, i) => <p className="intelligence-result" key={i}>{x}</p>) : <p className="intelligence-result">No supported contradiction pattern was detected in the current request. Review requirements manually before approval.</p>}</article>
+                  <article className="settings-card intelligence-wide"><h2>Change impact guide</h2><p>When a scope update is detected, review these impact areas before agreeing to it.</p><ul className="intelligence-list"><li>Schedule: estimate analysis, implementation and regression-testing effort.</li><li>Cost: re-estimate engineering, infrastructure, vendor and support costs.</li><li>Architecture: check whether data models, permissions or integrations must change.</li><li>Quality: add acceptance criteria and tests for the changed behaviour.</li><li>Dependencies: confirm third-party service availability, pricing and limits.</li></ul></article>
+                  <article className="settings-card intelligence-wide"><h2>Scope change detector</h2><p>Compare a new client request with the original message to flag possible additions.</p><textarea className="brief-editor" value={scopeUpdate} onChange={e => setScopeUpdate(e.target.value)} placeholder="Paste the new request or change from the client..." /><button className="primary-button" onClick={analyseScopeUpdate}>Compare scope</button>{scopeFindings.map((x, i) => <p className="intelligence-result" key={i}>{x}</p>)}</article>
+                  <article className="settings-card intelligence-wide"><h2>Meeting notes assistant</h2><p>Paste a meeting transcript or notes to extract a draft summary, possible decisions and follow-ups.</p><textarea className="brief-editor" value={meetingNotes} onChange={e => setMeetingNotes(e.target.value)} placeholder="Paste meeting transcript or notes..." /><button className="primary-button" onClick={summariseMeeting}>Extract meeting summary</button>{meetingSummary && <pre className="intelligence-summary">{meetingSummary}</pre>}</article>
+                  <article className="settings-card intelligence-wide"><h2>Developer handover pack</h2><p>Use this as a starting point for a technical handover. Verify every item with the client and engineering team.</p><ul className="intelligence-list">{result.confirmed.map((x, i) => <li key={i}>{x.text} — evidence: “{x.quote}”</li>)}{result.checklist.map((x, i) => <li key={`task-${i}`}>Task: {x}</li>)}</ul><button className="secondary-button" onClick={() => downloadBrief(['DEVELOPER HANDOVER', intelligence.domain, '', 'REQUIREMENTS', ...result.confirmed.map(x => `${x.text}\nEvidence: ${x.quote}`), '', 'SUGGESTED STACK', ...intelligence.stack, '', 'RISKS', ...intelligence.risks, '', 'CHECKLIST', ...result.checklist].join('\n'))}>Export handover pack</button></article>
+                  <article className="settings-card intelligence-wide"><h2>Client review & approval</h2><p>Local review-state prototype. This does not send a client invitation or create a secure public portal.</p><textarea className="brief-editor" value={approvalNote} onChange={e => setApprovalNote(e.target.value)} placeholder="Add an internal review note..." /><div className="result-actions"><button className="secondary-button" onClick={() => setApprovalStatus('In review')}>Request changes / keep in review</button><button className="primary-button" onClick={() => setApprovalStatus('Approved')}>Mark brief approved</button></div><p className="intelligence-result">Current status: {approvalStatus}{approvalNote ? ` · Note: ${approvalNote}` : ''}</p></article>
+                  <article className="settings-card intelligence-wide"><h2>Smart client questionnaire</h2><p>Answer collection preview. Copy questions to send through your preferred client channel.</p>{result.questions.map((q, i) => <label className="question-answer" key={i}><span>{i + 1}. {q}</span><textarea value={clientAnswers[i] || ''} onChange={e => setClientAnswers(old => ({ ...old, [i]: e.target.value }))} placeholder="Record the client's answer..." /></label>)}<button className="secondary-button" onClick={() => copy(result.questions.map((q, i) => `${q}\nAnswer: ${clientAnswers[i] || 'Pending'}`).join('\n\n'))}>Copy questionnaire and answers</button></article>
+                </>}
+              </section>}
 
               {active === 'Settings' && <section className="settings-page"><div className="eyebrow"><Settings size={14} /> WORKSPACE PREFERENCES</div><h1>Settings</h1><p className="settings-intro">Manage your workspace details and application preferences.</p><div className="settings-card"><h2>Workspace profile</h2><div className="settings-profile-row"><div className="settings-avatar">TR</div><div><strong>Team workspace</strong><span>Free plan</span></div></div></div><div className="settings-card"><h2>Appearance</h2><div className="settings-theme-row"><span className="settings-theme-swatch" /><div><strong>Current application theme</strong><small>Original BriefReady theme</small></div><span className="settings-current">CURRENT</span></div></div><div className="settings-card"><h2>Privacy</h2><div className="settings-privacy-row"><ShieldCheck size={19} /><div><strong>Your client requests stay private</strong><p>Review every analysis before sharing. BriefReady does not send messages to your clients automatically.</p></div></div></div></section>}
 
@@ -296,6 +437,16 @@ export default function App() {
               <footer className="footer"><span>© 2026 BriefReady</span><span>Clear briefs. Confident work.</span><span><ShieldCheck size={13} /> Built for clarity</span></footer>
             </div>
           </main>
+          <aside className="workspace-chat" aria-label="BriefReady AI assistant">
+            <div className="chat-heading"><div className="chat-bot-icon"><Bot size={19} /></div><div><strong>BriefReady AI</strong><span><i /> Workspace assistant</span></div><button className="chat-clear" title="Clear chat" onClick={() => setChatMessages([{ role: 'assistant', text: 'Chat cleared. What would you like help with?' }])}><X size={15} /></button></div>
+            <div className="chat-context"><Sparkles size={13} /> {result ? 'Using your current project analysis' : 'Ready to help with your brief'}</div>
+            <div className="chat-messages" aria-live="polite">
+              {chatMessages.map((item, index) => <div className={`chat-message ${item.role}`} key={index}>{item.role === 'assistant' && <span className="chat-message-avatar"><Bot size={13} /></span>}<p>{item.text}</p></div>)}
+            </div>
+            <div className="chat-suggestions"><span>TRY ASKING</span><button onClick={() => sendChatMessage('What information is missing?')}>What’s missing?</button><button onClick={() => sendChatMessage('Suggest questions to ask the client')}>Client questions</button><button onClick={() => sendChatMessage('Summarise my project brief')}>Summarise brief</button></div>
+            <form className="chat-composer" onSubmit={e => { e.preventDefault(); sendChatMessage() }}><input value={chatInput} onChange={e => setChatInput(e.target.value)} placeholder="Ask about your project..." aria-label="Message the AI assistant" /><button type="submit" disabled={!chatInput.trim()} aria-label="Send message"><Send size={16} /></button></form>
+            <div className="chat-disclaimer">Assistant responses are based on the analysis currently shown in this workspace.</div>
+          </aside>
           {mobileNav && <button className="mobile-overlay" onClick={() => setMobileNav(false)} aria-label="Close navigation" />}
         </div>
       </div>

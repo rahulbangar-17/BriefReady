@@ -13,3 +13,6 @@ From the project root, install evaluation dependencies with `python -m pip insta
 
 ## Feature boundaries
 The evaluation package evaluates model outputs; it does not train or fine-tune the AI model. Some workspace features (such as demo profile, review actions, and version metadata) are browser-local in this version; project persistence uses the existing backend routes where implemented. Review the UI notes before treating every action as database-backed.
+
+## Backend + Neon deployment update
+See [`DEPLOYMENT_SETUP.md`](./DEPLOYMENT_SETUP.md) for the current FastAPI/Neon/Vercel environment variables, API endpoints, persistence behavior, and deployment steps. The bundled analysis engine remains rules-based until an external LLM provider key is configured.
